@@ -745,6 +745,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [mounted, setMounted] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isUpdatingProfile, setIsUpdatingProfile] = useState(false);
 
   // Initialize theme from localStorage
   useEffect(() => {
@@ -777,7 +778,7 @@ export default function Home() {
     fetchData();
     const interval = setInterval(fetchData, 10000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isUpdatingProfile]);
 
   // Demo simulation effect
   useEffect(() => {
@@ -932,7 +933,8 @@ export default function Home() {
       const [draftsRes, tasksRes, profileRes] = await Promise.all([
         fetch(`${API_BASE_URL}/drafts?user_id=${USER_ID}`),
         fetch(`${API_BASE_URL}/tasks?user_id=${USER_ID}`),
-        fetch(`${API_BASE_URL}/profile?user_id=${USER_ID}`),
+        // Only fetch profile if not currently updating
+        isUpdatingProfile ? Promise.resolve({ ok: false }) : fetch(`${API_BASE_URL}/profile?user_id=${USER_ID}`),
       ]);
 
       if (draftsRes.ok) {
@@ -943,7 +945,7 @@ export default function Home() {
         const data = await tasksRes.json();
         setTasks(data.tasks || []);
       }
-      if (profileRes.ok) {
+      if (profileRes.ok && !isUpdatingProfile) {
         const data = await profileRes.json();
         setProfile(data.profile || {
           focus_mode: "pomodoro",
@@ -953,8 +955,8 @@ export default function Home() {
           timezone: "UTC",
           calendar_provider: "google"
         });
-      } else {
-        // Set default profile if API fails
+      } else if (!profile && !isUpdatingProfile) {
+        // Set default profile if API fails and no profile exists
         setProfile({
           focus_mode: "pomodoro",
           tone_preference: "neutral", 
@@ -967,38 +969,42 @@ export default function Home() {
       setLoading(false);
     } catch (error) {
       console.error("Failed to fetch data:", error);
-      // Set default profile on error
-      setProfile({
-        focus_mode: "pomodoro",
-        tone_preference: "neutral", 
-        auto_send: false,
-        adhd_mode: false,
-        timezone: "UTC",
-        calendar_provider: "google"
-      });
+      // Set default profile on error only if no profile exists and not updating
+      if (!profile && !isUpdatingProfile) {
+        setProfile({
+          focus_mode: "pomodoro",
+          tone_preference: "neutral", 
+          auto_send: false,
+          adhd_mode: false,
+          timezone: "UTC",
+          calendar_provider: "google"
+        });
+      }
       setLoading(false);
     }
   };
 
   const updateProfile = async (updates: Partial<Profile>) => {
+    setIsUpdatingProfile(true);
+    
     // Immediately update local state for responsive UI
-    setProfile((prev) => {
-      const currentProfile = prev || { 
-        focus_mode: "pomodoro", 
-        tone_preference: "neutral", 
-        auto_send: false, 
-        adhd_mode: false, 
-        timezone: "UTC", 
-        calendar_provider: "google" 
-      };
-      return { ...currentProfile, ...updates } as Profile;
-    });
+    const newProfile = profile ? { ...profile, ...updates } : { 
+      focus_mode: "pomodoro", 
+      tone_preference: "neutral", 
+      auto_send: false, 
+      adhd_mode: false, 
+      timezone: "UTC", 
+      calendar_provider: "google",
+      ...updates
+    };
+    
+    setProfile(newProfile as Profile);
 
     try {
       const response = await fetch(`${API_BASE_URL}/profile`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: USER_ID, ...profile, ...updates }),
+        body: JSON.stringify({ user_id: USER_ID, ...newProfile }),
       });
       
       if (response.ok) {
@@ -1006,13 +1012,15 @@ export default function Home() {
         setProfile(data.profile);
         toast.success("Profile updated");
       } else {
-        // Keep local state if API fails
         toast.success("Profile updated (offline mode)");
       }
     } catch (error) {
       console.log("Profile API unavailable, using local state");
       toast.success("Profile updated (offline mode)");
     }
+    
+    // Allow profile fetching again after 2 seconds
+    setTimeout(() => setIsUpdatingProfile(false), 2000);
   };
 
   return (
