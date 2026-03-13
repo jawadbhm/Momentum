@@ -1,5 +1,7 @@
 # AIdeas: Momentum — A Nervous System Buffer
 
+![Momentum Cover Image](momentum-demo/screenshots/momentum-cover.png)
+
 > **Publish deadline**: March 13, 2026, 8:00 PM UTC  
 > **Platform**: AWS Builder Center  
 > **Tags**: `#aideas-2026` · `#neurodiversity` · `#accessibility` · `#mental-health`
