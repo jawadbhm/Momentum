@@ -198,7 +198,7 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-3 gap-8 text-left">
             <div className="p-6 rounded-xl bg-orange-900/10 border border-orange-500/20">
               <h3 className="font-semibold mb-3 text-orange-400">AWS Lambda</h3>
-              <p className="text-sm text-muted-foreground">Python 3.12, 128-256MB, 30s timeout. Agent orchestration and webhook handling.</p>
+              <p className="text-sm text-muted-foreground">Python 3.12, 128-256MB, 15-60s timeout. Agent orchestration and webhook handling.</p>
             </div>
             
             <div className="p-6 rounded-xl bg-purple-900/10 border border-purple-500/20">
