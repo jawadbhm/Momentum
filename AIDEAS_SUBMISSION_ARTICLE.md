@@ -46,29 +46,31 @@ I architected Momentum as an **Event-Driven Serverless** application on AWS to e
 
 ### Live Application Screenshots
 
-**Dashboard Overview - Real Application**
-![Momentum Dashboard - Live App](momentum-demo/screenshots/accurate-dashboard.png)
-*The actual Momentum dashboard from the live application at https://momentum-t55p.vercel.app/ showing the clean, modern dark theme with card-based layout. Features the sidebar navigation, "⚡ SIMULATE CRISIS" demo button, and inbox cards with the signature "Raw Input → Decoded Task" transformation flow.*
+The complete Momentum dashboard showcases five core interfaces, each designed with ADHD-friendly cognitive load principles. All screenshots are from the live application at https://momentum-t55p.vercel.app/
 
-**Crisis Message Processing - Real-Time Demo**
-![Agent Processing Simulation](momentum-demo/screenshots/accurate-crisis-processing.png)
-*The crisis processing demo showing a hostile Slack message being processed by our three-agent system. The processing overlay indicates "DECODER: Neutralizing hostility..." with the red "AGGRESSIVE MANAGER" badge triggering protective processing.*
+**Inbox - Message Processing Hub**
+![Momentum Inbox Dashboard](momentum-demo/screenshots/accurate-dashboard.png)
+*The main inbox interface showing the signature "Raw Input → Decoded Task" transformation flow. Features the sidebar navigation, "⚡ SIMULATE CRISIS" demo button, and message cards with cognitive protection badges. The dark theme with purple accents reduces visual overwhelm while maintaining clarity.*
 
-**Decoded Inbox - Message Transformation**
-![Message Transformation](momentum-demo/screenshots/accurate-decoded-inbox.png)
-*Demonstration of the core value proposition: hostile message "WHERE IS THE Q3 REVIEW?? I needed it an hour ago!!" transformed into "Ambiguous request → Professional response drafted" with the 🔒 SHIELDED badge indicating cognitive protection is active.*
+**Tasks - Structured Work Blocks**
+![Task Management Interface](momentum-demo/screenshots/accurate-tasks.png)
+*The tasks page displays AI-generated work blocks optimized for ADHD focus patterns. Each task is broken into ≤15-minute segments with clear action items, deadlines, and cognitive load indicators. The Architect agent automatically adds buffer time and respects focus modes.*
 
-**Calendar Integration - Cognitive Load Aware**
-![Work Blocks Calendar](momentum-demo/screenshots/accurate-calendar-blocks.png)
-*Automatically generated work blocks showing the Architect agent's cognitive-load-aware scheduling. Features 15-minute focus sessions, buffer blocks, and protected time with visual indicators for different block types.*
+**Drafts - Professional Response Generation**
+![Draft Response Interface](momentum-demo/screenshots/accurate-drafts.png)
+*The Diplomat agent's response drafting interface showing tone analysis and professional message generation. Demonstrates the transformation from aggressive workplace communication to measured, professional responses while preserving the user's social capital.*
 
-**Diplomat Agent - Professional Response Generation**
-![Draft Response Generation](momentum-demo/screenshots/accurate-diplomat-draft.png)
-*The Diplomat agent's tone analysis and professional response drafting interface. Shows the transformation from aggressive input to FIRM professional response with conversation memory and approval workflow.*
+**Calendar - Cognitive Load Scheduling**
+![Calendar Integration View](momentum-demo/screenshots/accurate-calendar.png)
+*Automated calendar integration showing cognitive-load-aware scheduling. Features 15-minute focus sessions, buffer blocks, and protected deep work time. Visual indicators differentiate between high-focus tasks, meetings, and recovery periods.*
+
+**Profile - Cognitive Configuration**
+![User Profile Settings](momentum-demo/screenshots/accurate-profile.png)
+*The profile interface allows users to configure their cognitive preferences, communication style, and ADHD accommodations. Settings include focus block duration, tone sensitivity, and deadline buffer preferences that inform all three AI agents.*
 
 ### Architecture Diagram
 
-> **Note**: The architecture diagram is available as a Mermaid diagram in `diagrams/momentum-architecture.md`
+The system follows an **event-driven serverless pattern** optimized for AWS Free Tier:
 
 ```mermaid
 graph TB
@@ -87,7 +89,7 @@ graph TB
 
     subgraph "Serverless Compute - AWS Lambda"
         WH["📨 webhook_handler<br/>128MB, 30s<br/>HMAC Verification"]
-        ORCH["🎯 agent_orchestrator<br/>256MB, 30s<br/>Agent Coordination"]
+        ORCH["🎯 agent_orchestrator<br/>256MB, 60s<br/>Agent Coordination"]
         CALSYNC["📆 calendar_sync<br/>128MB, 15s<br/>Async Invocation"]
     end
 
@@ -107,7 +109,7 @@ graph TB
     end
 
     subgraph "Frontend"
-        UI["💻 Next.js Dashboard<br/>Dark Glassmorphism<br/>ADHD Focus Shielding"]
+        UI["💻 Next.js Dashboard<br/>Dark Theme + Cards<br/>ADHD Focus Optimization"]
     end
 
     %% Data Flow
@@ -147,11 +149,6 @@ graph TB
 ```
 
 *Event-driven serverless architecture showing the complete message flow from Slack webhook to calendar integration, optimized for AWS Free Tier.*
-
-### Video Demo
-
-![Cinematic Demo Video](file:///C:/Users/dell/.gemini/antigravity/brain/0a06faa5-881f-4d30-a31f-ac29fd27bc4e/video_final.mp4)
-*3-minute personal story video demonstrating the complete user journey from ADHD trigger to cognitive protection.*
 
 ---
 
@@ -210,10 +207,10 @@ The architecture follows an **event-driven serverless pattern** optimized for AW
 ### Frontend Dashboard
 
 Built with Next.js 15 and Tailwind CSS, featuring:
-- **ADHD Focus Shielding**: Dimming overlay with breathing animation
+- **ADHD Focus Optimization**: Clean card-based layout with reduced visual clutter
 - **Real-time Demo Mode**: 9-second simulation of crisis message processing
-- **Glassmorphism Design**: Dark, calming interface optimized for neurodivergent users
-- **Calendar Integration**: Visual work blocks with cognitive load awareness
+- **Dark Theme Design**: Calming interface optimized for neurodivergent users
+- **Multi-Page Navigation**: Dedicated views for Inbox, Tasks, Drafts, Calendar, and Profile
 
 ### Key Innovation: Conversation Memory
 
