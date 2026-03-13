@@ -945,7 +945,7 @@ export default function Home() {
         const data = await tasksRes.json();
         setTasks(data.tasks || []);
       }
-      if (profileRes.ok && !isUpdatingProfile) {
+      if (profileRes.ok && !isUpdatingProfile && 'json' in profileRes) {
         const data = await profileRes.json();
         setProfile(data.profile || {
           focus_mode: "pomodoro",
