@@ -1025,6 +1025,7 @@ export default function Home() {
 
   return (
     <div className={cn("min-h-screen", "bg-background")}>
+      {/* Fixed sidebar layout */}
       <Sidebar 
         active={activeSection} 
         onNavigate={setActiveSection} 
