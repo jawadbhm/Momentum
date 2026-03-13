@@ -40,4 +40,31 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
+# Development and demo files (not for public repo)
+momentum-demo/
+screenshots/
+scripts/
+old version/
+.agent/
+.agents/
+.kiro/
+.vscode/
+skills-lock.json
+
+# Demo and development documentation
+DEMO_*.md
+DUAL_DEMO_SYSTEM.md
+DRAFTS_SECTION_RESTORED.md
+HACKATHON_SUBMISSION_COMPLETE.md
+LIGHT_MODE_IMPLEMENTATION.md
+NARRATIVE_DEMO_MODE.md
+QUICK_SCREENSHOT_COMMANDS.md
+QUICKSTART.md
+SCREENSHOT_CAPTURE_GUIDE.md
+TASK_ORIGINAL_MESSAGE_ENHANCEMENT.md
+
+# Infra development files (keep main infra but exclude dev docs)
+infra/*_COMPLETE.md
+infra/ADHD_MODE_IMPLEMENTATION.md
+infra/SLACK_INTEGRATION.md
+infra/test_*.py
