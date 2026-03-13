@@ -156,7 +156,61 @@ graph TB
 
 ## 6. What I learned
 
-The best AI isn't a chatbot you talk to; it's a system that works for you in the background. Building with **AWS Free Tier** constraints forced me to design a more disciplined, faster application that prioritizes cognitive calm over complex UI.
+Building Momentum taught me that the most impactful AI systems are invisible ones. Here are the key insights from architecting a neuro-adaptive middleware on AWS:
+
+### The Power of Constraints
+
+**AWS Free Tier as a Design Philosophy**: Initially, I saw the Free Tier limits as restrictions. But they became my greatest teacher. With only 1M Lambda invocations per month and 25GB of DynamoDB storage, I couldn't afford wasteful architecture. This forced me to:
+
+- Design **stateless agents** that complete work in single invocations
+- Implement **TTL-based data expiration** (30 days) to stay under storage limits
+- Choose **Nova Micro over Claude** for speed-critical tasks to maximize token efficiency
+- Build **event-driven flows** that only trigger when necessary
+
+The result? A system that's not just cost-effective, but genuinely faster and more reliable than if I'd had unlimited resources.
+
+### Conversation Memory is Everything
+
+The hardest technical challenge wasn't the AI agents—it was preventing them from being annoying. I spent weeks building a **DynamoDB-based conversation memory system** that tracks:
+
+- Which questions have been asked per thread
+- What clarifications have been resolved
+- User preferences that emerge over time
+
+This taught me that **context persistence** is what separates useful AI from chatbot spam. The Diplomat agent now asks "Does this need to be done by Thursday?" exactly once per conversation, preserving the user's social capital with colleagues.
+
+### Neurodiversity as a Design Constraint
+
+Building for ADHD users revealed universal design principles:
+
+- **Cognitive load awareness**: Every UI element either reduces or increases mental burden
+- **Tone filtering**: Aggressive language triggers fight-or-flight responses that derail productivity
+- **Time boxing**: 15-minute work blocks aren't just ADHD-friendly—they're human-friendly
+- **Ambient intelligence**: The best assistive technology works without being asked
+
+These constraints led to design decisions that benefit everyone, not just neurodivergent users.
+
+### Event-Driven Architecture at Scale
+
+Moving from synchronous API calls to **EventBridge-orchestrated workflows** was transformative. Instead of:
+```
+Slack → Lambda → AI → Response (30s timeout risk)
+```
+
+I built:
+```
+Slack → EventBridge → Agent Queue → Parallel Processing → Async Results
+```
+
+This pattern eliminated timeout failures and made the system naturally resilient. Each agent can take its time to think, and the user gets better results.
+
+### The Middleware Mindset
+
+The biggest insight: **Don't replace existing tools—enhance them**. Momentum doesn't try to be Slack or Google Calendar. It sits between them and the user's nervous system, providing cognitive protection without changing workflows.
+
+This "middleware mindset" applies beyond accessibility. The most successful enterprise AI will be invisible layers that make existing systems more humane, not replacement applications that demand adoption.
+
+Building with **AWS Free Tier** constraints didn't limit Momentum—it made it better. Sometimes the best innovation comes from having less, not more.
 
 ---
 
