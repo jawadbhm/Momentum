@@ -48,26 +48,21 @@ I architected Momentum as an **Event-Driven Serverless** application on AWS to e
 
 ### Live Application Screenshots
 
-The complete Momentum dashboard showcases five core interfaces, each designed with ADHD-friendly cognitive load principles. All screenshots are from the live application at https://momentum-t55p.vercel.app/
+The complete Momentum dashboard showcases five core interfaces, each designed with ADHD-friendly cognitive load principles. All screenshots are from the live application.
 
 **Inbox - Message Processing Hub**
-![Momentum Inbox Dashboard](momentum-demo/screenshots/accurate-dashboard.png)
 *The main inbox interface showing the signature "Raw Input → Decoded Task" transformation flow. Features the sidebar navigation, "⚡ SIMULATE CRISIS" demo button, and message cards with cognitive protection badges. The dark theme with purple accents reduces visual overwhelm while maintaining clarity.*
 
 **Tasks - Structured Work Blocks**
-![Task Management Interface](momentum-demo/screenshots/accurate-tasks.png)
 *The tasks page displays AI-generated work blocks optimized for ADHD focus patterns. Each task is broken into ≤15-minute segments with clear action items, deadlines, and cognitive load indicators. The Architect agent automatically adds buffer time and respects focus modes.*
 
 **Drafts - Professional Response Generation**
-![Draft Response Interface](momentum-demo/screenshots/accurate-drafts.png)
 *The Diplomat agent's response drafting interface showing tone analysis and professional message generation. Demonstrates the transformation from aggressive workplace communication to measured, professional responses while preserving the user's social capital.*
 
 **Calendar - Cognitive Load Scheduling**
-![Calendar Integration View](momentum-demo/screenshots/accurate-calendar.png)
 *Automated calendar integration showing cognitive-load-aware scheduling. Features 15-minute focus sessions, buffer blocks, and protected deep work time. Visual indicators differentiate between high-focus tasks, meetings, and recovery periods.*
 
 **Profile - Cognitive Configuration**
-![User Profile Settings](momentum-demo/screenshots/accurate-profile.png)
 *The profile interface allows users to configure their cognitive preferences, communication style, and ADHD accommodations. Settings include focus block duration, tone sensitivity, and deadline buffer preferences that inform all three AI agents.*
 
 ### Architecture Diagram

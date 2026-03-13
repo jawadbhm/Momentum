@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Brain, Shield, Calendar, Zap, Github, ExternalLink } from "lucide-react";
+import { ArrowRight, Brain, Shield, Calendar, Zap, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function LandingPage() {
@@ -53,15 +53,6 @@ export default function LandingPage() {
               Try Live Demo
               <ArrowRight size={20} />
             </Link>
-            <a 
-              href="https://github.com/jawadbhm/Momentum" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-border hover:bg-accent transition-colors"
-            >
-              <Github size={20} />
-              View Source
-            </a>
           </div>
         </div>
       </section>
@@ -256,9 +247,6 @@ export default function LandingPage() {
             Built for the 10,000 AIdeas Competition. Powered by AWS.
           </p>
           <div className="flex justify-center gap-6 text-sm text-muted-foreground">
-            <a href="https://github.com/jawadbhm/Momentum" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
-              GitHub
-            </a>
             <Link href="/dashboard" className="hover:text-foreground transition-colors">
               Dashboard
             </Link>
