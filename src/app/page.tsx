@@ -64,8 +64,8 @@ function Sidebar({
 
   return (
     <aside className={cn(
-      "w-52 min-h-screen border-r flex flex-col py-6 px-4 flex-shrink-0",
-      "bg-sidebar border-sidebar-border"
+      "fixed left-0 top-0 w-52 h-screen border-r flex flex-col py-6 px-4 z-40",
+      "bg-sidebar border-sidebar-border overflow-y-auto"
     )}>
       {/* Logo */}
       <div className="flex items-center gap-2 mb-10 px-2">
@@ -1035,7 +1035,7 @@ export default function Home() {
 
       {/* Main content */}
       <main className={cn(
-        "flex-1 p-10 overflow-y-auto transition-all duration-1000 bg-background",
+        "flex-1 ml-52 p-10 overflow-y-auto transition-all duration-1000 bg-background",
         profile?.adhd_mode && "focus-aura"
       )}>
         {/* ADHD Focus Shielding Overlay */}
