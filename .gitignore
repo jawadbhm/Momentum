@@ -68,3 +68,6 @@ infra/*_COMPLETE.md
 infra/ADHD_MODE_IMPLEMENTATION.md
 infra/SLACK_INTEGRATION.md
 infra/test_*.py
+infra/cdk.out*/
+infra/.venv/
+infra/__pycache__/
