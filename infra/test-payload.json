@@ -1,0 +1,3 @@
+{
+  "body": "{\"type\": \"event_callback\", \"event\": {\"type\": \"message\", \"text\": \"Finish the Q1 report by Friday EOD\", \"user\": \"U12345\", \"channel\": \"C67890\"}}"
+}

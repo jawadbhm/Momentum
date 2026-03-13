@@ -1,0 +1,2129 @@
+{
+ "Resources": {
+  "MomentumMainTableBD4768C1": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "PK",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "SK",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "GSI1PK",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "GSI1SK",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "GSI1",
+      "KeySchema": [
+       {
+        "AttributeName": "GSI1PK",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "GSI1SK",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "PK",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "SK",
+      "KeyType": "RANGE"
+     }
+    ],
+    "PointInTimeRecoverySpecification": {
+     "PointInTimeRecoveryEnabled": false
+    },
+    "TableName": "momentum-main",
+    "TimeToLiveSpecification": {
+     "AttributeName": "ttl",
+     "Enabled": true
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumMainTable/Resource"
+   }
+  },
+  "AgentsLayer9FCB3D19": {
+   "Type": "AWS::Lambda::LayerVersion",
+   "Properties": {
+    "CompatibleRuntimes": [
+     "python3.12"
+    ],
+    "Content": {
+     "S3Bucket": "cdk-hnb659fds-assets-112157486325-us-east-1",
+     "S3Key": "7ebccd2652d7bc1209c5c3d507b0058515fbe04d3a15605e407c67d2411c33e9.zip"
+    },
+    "Description": "Momentum agents (Decoder, Diplomat, Architect)"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/AgentsLayer/Resource",
+    "aws:asset:path": "asset.7ebccd2652d7bc1209c5c3d507b0058515fbe04d3a15605e407c67d2411c33e9",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Content"
+   }
+  },
+  "WebhookHandlerServiceRoleF07A4D12": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/WebhookHandler/ServiceRole/Resource"
+   }
+  },
+  "WebhookHandlerServiceRoleDefaultPolicyE376E30C": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "MomentumMainTableBD4768C1",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "MomentumMainTableBD4768C1",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "events:PutEvents",
+       "Effect": "Allow",
+       "Resource": "arn:aws:events:us-east-1:112157486325:event-bus/default"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "WebhookHandlerServiceRoleDefaultPolicyE376E30C",
+    "Roles": [
+     {
+      "Ref": "WebhookHandlerServiceRoleF07A4D12"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/WebhookHandler/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "WebhookHandler40BDAF19": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-112157486325-us-east-1",
+     "S3Key": "78f966f987cfb15fe7d948615dcb3aa74cee0ec435894404aa406140b602abf5.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE_NAME": {
+       "Ref": "MomentumMainTableBD4768C1"
+      },
+      "BEDROCK_REGION": "us-east-1",
+      "EVENT_BUS_NAME": "default"
+     }
+    },
+    "FunctionName": "momentum-webhook-handler",
+    "Handler": "index.handler",
+    "MemorySize": 128,
+    "Role": {
+     "Fn::GetAtt": [
+      "WebhookHandlerServiceRoleF07A4D12",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.12",
+    "Timeout": 30,
+    "TracingConfig": {
+     "Mode": "Active"
+    }
+   },
+   "DependsOn": [
+    "WebhookHandlerServiceRoleDefaultPolicyE376E30C",
+    "WebhookHandlerServiceRoleF07A4D12"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/WebhookHandler/Resource",
+    "aws:asset:path": "asset.78f966f987cfb15fe7d948615dcb3aa74cee0ec435894404aa406140b602abf5",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "WebhookHandlerLogRetention4D5AAA09": {
+   "Type": "Custom::LogRetention",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+      "Arn"
+     ]
+    },
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "WebhookHandler40BDAF19"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 7
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/WebhookHandler/LogRetention/Resource"
+   }
+  },
+  "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/Resource"
+   }
+  },
+  "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "logs:DeleteRetentionPolicy",
+        "logs:PutRetentionPolicy"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB",
+    "Roles": [
+     {
+      "Ref": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Handler": "index.handler",
+    "Runtime": "nodejs22.x",
+    "Timeout": 900,
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-112157486325-us-east-1",
+     "S3Key": "2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d.zip"
+    },
+    "Role": {
+     "Fn::GetAtt": [
+      "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB",
+    "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/Resource",
+    "aws:asset:path": "asset.2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "AgentOrchestratorServiceRoleC7034CFF": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/AgentOrchestrator/ServiceRole/Resource"
+   }
+  },
+  "AgentOrchestratorServiceRoleDefaultPolicyCDE1039E": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "MomentumMainTableBD4768C1",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "MomentumMainTableBD4768C1",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "bedrock:InvokeModel",
+       "Effect": "Allow",
+       "Resource": [
+        "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-haiku-20240307-v1:0",
+        "arn:aws:bedrock:us-east-1::foundation-model/us.amazon.nova-micro-v1:0"
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "AgentOrchestratorServiceRoleDefaultPolicyCDE1039E",
+    "Roles": [
+     {
+      "Ref": "AgentOrchestratorServiceRoleC7034CFF"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/AgentOrchestrator/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "AgentOrchestratorC7897245": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-112157486325-us-east-1",
+     "S3Key": "3d6f795f2472d0615776d5ea3dfeec23867193ec1ff91590e92e7b0fe5208f70.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE_NAME": {
+       "Ref": "MomentumMainTableBD4768C1"
+      },
+      "BEDROCK_REGION": "us-east-1"
+     }
+    },
+    "FunctionName": "momentum-agent-orchestrator",
+    "Handler": "index.handler",
+    "Layers": [
+     {
+      "Ref": "AgentsLayer9FCB3D19"
+     }
+    ],
+    "MemorySize": 256,
+    "Role": {
+     "Fn::GetAtt": [
+      "AgentOrchestratorServiceRoleC7034CFF",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.12",
+    "Timeout": 60,
+    "TracingConfig": {
+     "Mode": "Active"
+    }
+   },
+   "DependsOn": [
+    "AgentOrchestratorServiceRoleDefaultPolicyCDE1039E",
+    "AgentOrchestratorServiceRoleC7034CFF"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/AgentOrchestrator/Resource",
+    "aws:asset:path": "asset.3d6f795f2472d0615776d5ea3dfeec23867193ec1ff91590e92e7b0fe5208f70",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "AgentOrchestratorLogRetention20E90CAD": {
+   "Type": "Custom::LogRetention",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+      "Arn"
+     ]
+    },
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "AgentOrchestratorC7897245"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 7
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/AgentOrchestrator/LogRetention/Resource"
+   }
+  },
+  "CalendarSyncServiceRoleAEB707FC": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/CalendarSync/ServiceRole/Resource"
+   }
+  },
+  "CalendarSyncServiceRoleDefaultPolicy17D92C21": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "MomentumMainTableBD4768C1",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "MomentumMainTableBD4768C1",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "lambda:InvokeFunction",
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "AgentOrchestratorC7897245",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "AgentOrchestratorC7897245",
+             "Arn"
+            ]
+           },
+           ":*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "CalendarSyncServiceRoleDefaultPolicy17D92C21",
+    "Roles": [
+     {
+      "Ref": "CalendarSyncServiceRoleAEB707FC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/CalendarSync/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "CalendarSync0309138C": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-112157486325-us-east-1",
+     "S3Key": "62aa7a1b4e3e12d0dd48d46b13c6e26b7f0b760087a52407b42185f4bd111e7b.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE_NAME": {
+       "Ref": "MomentumMainTableBD4768C1"
+      },
+      "BEDROCK_REGION": "us-east-1"
+     }
+    },
+    "FunctionName": "momentum-calendar-sync",
+    "Handler": "index.handler",
+    "MemorySize": 128,
+    "Role": {
+     "Fn::GetAtt": [
+      "CalendarSyncServiceRoleAEB707FC",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.12",
+    "Timeout": 15,
+    "TracingConfig": {
+     "Mode": "Active"
+    }
+   },
+   "DependsOn": [
+    "CalendarSyncServiceRoleDefaultPolicy17D92C21",
+    "CalendarSyncServiceRoleAEB707FC"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/CalendarSync/Resource",
+    "aws:asset:path": "asset.62aa7a1b4e3e12d0dd48d46b13c6e26b7f0b760087a52407b42185f4bd111e7b",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "CalendarSyncLogRetentionFA32F7E6": {
+   "Type": "Custom::LogRetention",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+      "Arn"
+     ]
+    },
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "CalendarSync0309138C"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 7
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/CalendarSync/LogRetention/Resource"
+   }
+  },
+  "DraftsHandlerServiceRole7CC00788": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/DraftsHandler/ServiceRole/Resource"
+   }
+  },
+  "DraftsHandlerServiceRoleDefaultPolicy91545E6D": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "MomentumMainTableBD4768C1",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "MomentumMainTableBD4768C1",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "DraftsHandlerServiceRoleDefaultPolicy91545E6D",
+    "Roles": [
+     {
+      "Ref": "DraftsHandlerServiceRole7CC00788"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/DraftsHandler/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "DraftsHandler6A23B3CE": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-112157486325-us-east-1",
+     "S3Key": "1e6473ec11aacb36a076bc6f526e3bdd1857e9d7dc0ad568b681e53de5f43ff4.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE_NAME": {
+       "Ref": "MomentumMainTableBD4768C1"
+      },
+      "BEDROCK_REGION": "us-east-1"
+     }
+    },
+    "FunctionName": "momentum-drafts-handler",
+    "Handler": "index.handler",
+    "MemorySize": 128,
+    "Role": {
+     "Fn::GetAtt": [
+      "DraftsHandlerServiceRole7CC00788",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.12",
+    "Timeout": 15,
+    "TracingConfig": {
+     "Mode": "Active"
+    }
+   },
+   "DependsOn": [
+    "DraftsHandlerServiceRoleDefaultPolicy91545E6D",
+    "DraftsHandlerServiceRole7CC00788"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/DraftsHandler/Resource",
+    "aws:asset:path": "asset.1e6473ec11aacb36a076bc6f526e3bdd1857e9d7dc0ad568b681e53de5f43ff4",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "DraftsHandlerLogRetention2AD19B14": {
+   "Type": "Custom::LogRetention",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+      "Arn"
+     ]
+    },
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "DraftsHandler6A23B3CE"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 7
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/DraftsHandler/LogRetention/Resource"
+   }
+  },
+  "TasksHandlerServiceRoleD6BB8165": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/TasksHandler/ServiceRole/Resource"
+   }
+  },
+  "TasksHandlerServiceRoleDefaultPolicy5D82404B": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "MomentumMainTableBD4768C1",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "MomentumMainTableBD4768C1",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "TasksHandlerServiceRoleDefaultPolicy5D82404B",
+    "Roles": [
+     {
+      "Ref": "TasksHandlerServiceRoleD6BB8165"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/TasksHandler/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "TasksHandler3C67BD4C": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-112157486325-us-east-1",
+     "S3Key": "486ed3de1bb8613702191a290d559a24c184a781876b10cf72cb3e150be8f0e1.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE_NAME": {
+       "Ref": "MomentumMainTableBD4768C1"
+      },
+      "BEDROCK_REGION": "us-east-1"
+     }
+    },
+    "FunctionName": "momentum-tasks-handler",
+    "Handler": "index.handler",
+    "MemorySize": 128,
+    "Role": {
+     "Fn::GetAtt": [
+      "TasksHandlerServiceRoleD6BB8165",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.12",
+    "Timeout": 15,
+    "TracingConfig": {
+     "Mode": "Active"
+    }
+   },
+   "DependsOn": [
+    "TasksHandlerServiceRoleDefaultPolicy5D82404B",
+    "TasksHandlerServiceRoleD6BB8165"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/TasksHandler/Resource",
+    "aws:asset:path": "asset.486ed3de1bb8613702191a290d559a24c184a781876b10cf72cb3e150be8f0e1",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "TasksHandlerLogRetentionA0106B2B": {
+   "Type": "Custom::LogRetention",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+      "Arn"
+     ]
+    },
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "TasksHandler3C67BD4C"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 7
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/TasksHandler/LogRetention/Resource"
+   }
+  },
+  "ProfileHandlerServiceRole26EAC54A": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/ProfileHandler/ServiceRole/Resource"
+   }
+  },
+  "ProfileHandlerServiceRoleDefaultPolicyC60D46BF": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "MomentumMainTableBD4768C1",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "MomentumMainTableBD4768C1",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ProfileHandlerServiceRoleDefaultPolicyC60D46BF",
+    "Roles": [
+     {
+      "Ref": "ProfileHandlerServiceRole26EAC54A"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/ProfileHandler/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "ProfileHandler493DBCF6": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-112157486325-us-east-1",
+     "S3Key": "f911b0b8ca43f311876c8cc13a6e5c443132119b7e27b1cb99e890e3d1022f01.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE_NAME": {
+       "Ref": "MomentumMainTableBD4768C1"
+      },
+      "BEDROCK_REGION": "us-east-1"
+     }
+    },
+    "FunctionName": "momentum-profile-handler",
+    "Handler": "index.handler",
+    "MemorySize": 128,
+    "Role": {
+     "Fn::GetAtt": [
+      "ProfileHandlerServiceRole26EAC54A",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.12",
+    "Timeout": 15,
+    "TracingConfig": {
+     "Mode": "Active"
+    }
+   },
+   "DependsOn": [
+    "ProfileHandlerServiceRoleDefaultPolicyC60D46BF",
+    "ProfileHandlerServiceRole26EAC54A"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/ProfileHandler/Resource",
+    "aws:asset:path": "asset.f911b0b8ca43f311876c8cc13a6e5c443132119b7e27b1cb99e890e3d1022f01",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "ProfileHandlerLogRetention1898013E": {
+   "Type": "Custom::LogRetention",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+      "Arn"
+     ]
+    },
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "ProfileHandler493DBCF6"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 7
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/ProfileHandler/LogRetention/Resource"
+   }
+  },
+  "MessageReceivedRuleE633FE0C": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "EventPattern": {
+     "detail-type": [
+      "message.received"
+     ],
+     "source": [
+      "momentum"
+     ]
+    },
+    "State": "ENABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "AgentOrchestratorC7897245",
+        "Arn"
+       ]
+      },
+      "Id": "Target0"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MessageReceivedRule/Resource"
+   }
+  },
+  "MessageReceivedRuleAllowEventRuleMomentumStackAgentOrchestrator654B3B2E60ED770B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "AgentOrchestratorC7897245",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "MessageReceivedRuleE633FE0C",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MessageReceivedRule/AllowEventRuleMomentumStackAgentOrchestrator654B3B2E"
+   }
+  },
+  "MomentumApiFC49F014": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Description": "Momentum webhook and dashboard API",
+    "Name": "momentum-api"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Resource"
+   }
+  },
+  "MomentumApiDeployment28C8B983b0653cf450961e010630056221e17f8a": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "Momentum webhook and dashboard API",
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "DependsOn": [
+    "MomentumApidraftsGETB3157AEF",
+    "MomentumApidraftsOPTIONS5AD3CF7D",
+    "MomentumApidrafts63B477E0",
+    "MomentumApiprofileGET52AE3CC0",
+    "MomentumApiprofileOPTIONS9CBF3329",
+    "MomentumApiprofilePUT3A7AC79E",
+    "MomentumApiprofile42B756A6",
+    "MomentumApitasksGET4348B218",
+    "MomentumApitasksOPTIONS2A4495EC",
+    "MomentumApitasks92D576A8",
+    "MomentumApiwebhookPOST71C14D6A",
+    "MomentumApiwebhookBDD8430E"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "MomentumApiDeploymentStageprod51CEF43D": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "MomentumApiDeployment28C8B983b0653cf450961e010630056221e17f8a"
+    },
+    "MethodSettings": [
+     {
+      "DataTraceEnabled": false,
+      "HttpMethod": "*",
+      "LoggingLevel": "OFF",
+      "ResourcePath": "/*"
+     }
+    ],
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    },
+    "StageName": "prod",
+    "TracingEnabled": true
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/DeploymentStage.prod/Resource"
+   }
+  },
+  "MomentumApiwebhookBDD8430E": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "MomentumApiFC49F014",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "webhook",
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/webhook/Resource"
+   }
+  },
+  "MomentumApiwebhookPOSTApiPermissionMomentumStackMomentumApi02212DE2POSTwebhookD223F087": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "WebhookHandler40BDAF19",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:112157486325:",
+       {
+        "Ref": "MomentumApiFC49F014"
+       },
+       "/",
+       {
+        "Ref": "MomentumApiDeploymentStageprod51CEF43D"
+       },
+       "/POST/webhook"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/webhook/POST/ApiPermission.MomentumStackMomentumApi02212DE2.POST..webhook"
+   }
+  },
+  "MomentumApiwebhookPOSTApiPermissionTestMomentumStackMomentumApi02212DE2POSTwebhookD0DE128D": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "WebhookHandler40BDAF19",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:112157486325:",
+       {
+        "Ref": "MomentumApiFC49F014"
+       },
+       "/test-invoke-stage/POST/webhook"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/webhook/POST/ApiPermission.Test.MomentumStackMomentumApi02212DE2.POST..webhook"
+   }
+  },
+  "MomentumApiwebhookPOST71C14D6A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "WebhookHandler40BDAF19",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MomentumApiwebhookBDD8430E"
+    },
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/webhook/POST/Resource"
+   }
+  },
+  "MomentumApidrafts63B477E0": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "MomentumApiFC49F014",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "drafts",
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/drafts/Resource"
+   }
+  },
+  "MomentumApidraftsGETApiPermissionMomentumStackMomentumApi02212DE2GETdrafts6B84853E": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "DraftsHandler6A23B3CE",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:112157486325:",
+       {
+        "Ref": "MomentumApiFC49F014"
+       },
+       "/",
+       {
+        "Ref": "MomentumApiDeploymentStageprod51CEF43D"
+       },
+       "/GET/drafts"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/drafts/GET/ApiPermission.MomentumStackMomentumApi02212DE2.GET..drafts"
+   }
+  },
+  "MomentumApidraftsGETApiPermissionTestMomentumStackMomentumApi02212DE2GETdrafts1650F9C9": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "DraftsHandler6A23B3CE",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:112157486325:",
+       {
+        "Ref": "MomentumApiFC49F014"
+       },
+       "/test-invoke-stage/GET/drafts"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/drafts/GET/ApiPermission.Test.MomentumStackMomentumApi02212DE2.GET..drafts"
+   }
+  },
+  "MomentumApidraftsGETB3157AEF": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "DraftsHandler6A23B3CE",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MomentumApidrafts63B477E0"
+    },
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/drafts/GET/Resource"
+   }
+  },
+  "MomentumApidraftsOPTIONS5AD3CF7D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MomentumApidrafts63B477E0"
+    },
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/drafts/OPTIONS/Resource"
+   }
+  },
+  "MomentumApitasks92D576A8": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "MomentumApiFC49F014",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "tasks",
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/tasks/Resource"
+   }
+  },
+  "MomentumApitasksGETApiPermissionMomentumStackMomentumApi02212DE2GETtasksA4C51EB9": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TasksHandler3C67BD4C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:112157486325:",
+       {
+        "Ref": "MomentumApiFC49F014"
+       },
+       "/",
+       {
+        "Ref": "MomentumApiDeploymentStageprod51CEF43D"
+       },
+       "/GET/tasks"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/tasks/GET/ApiPermission.MomentumStackMomentumApi02212DE2.GET..tasks"
+   }
+  },
+  "MomentumApitasksGETApiPermissionTestMomentumStackMomentumApi02212DE2GETtasksA832432F": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TasksHandler3C67BD4C",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:112157486325:",
+       {
+        "Ref": "MomentumApiFC49F014"
+       },
+       "/test-invoke-stage/GET/tasks"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/tasks/GET/ApiPermission.Test.MomentumStackMomentumApi02212DE2.GET..tasks"
+   }
+  },
+  "MomentumApitasksGET4348B218": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TasksHandler3C67BD4C",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MomentumApitasks92D576A8"
+    },
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/tasks/GET/Resource"
+   }
+  },
+  "MomentumApitasksOPTIONS2A4495EC": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MomentumApitasks92D576A8"
+    },
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/tasks/OPTIONS/Resource"
+   }
+  },
+  "MomentumApiprofile42B756A6": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "MomentumApiFC49F014",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "profile",
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/profile/Resource"
+   }
+  },
+  "MomentumApiprofileGETApiPermissionMomentumStackMomentumApi02212DE2GETprofile8AE0E1BE": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProfileHandler493DBCF6",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:112157486325:",
+       {
+        "Ref": "MomentumApiFC49F014"
+       },
+       "/",
+       {
+        "Ref": "MomentumApiDeploymentStageprod51CEF43D"
+       },
+       "/GET/profile"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/profile/GET/ApiPermission.MomentumStackMomentumApi02212DE2.GET..profile"
+   }
+  },
+  "MomentumApiprofileGETApiPermissionTestMomentumStackMomentumApi02212DE2GETprofile666D8B57": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProfileHandler493DBCF6",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:112157486325:",
+       {
+        "Ref": "MomentumApiFC49F014"
+       },
+       "/test-invoke-stage/GET/profile"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/profile/GET/ApiPermission.Test.MomentumStackMomentumApi02212DE2.GET..profile"
+   }
+  },
+  "MomentumApiprofileGET52AE3CC0": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ProfileHandler493DBCF6",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MomentumApiprofile42B756A6"
+    },
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/profile/GET/Resource"
+   }
+  },
+  "MomentumApiprofilePUTApiPermissionMomentumStackMomentumApi02212DE2PUTprofileBE049509": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProfileHandler493DBCF6",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:112157486325:",
+       {
+        "Ref": "MomentumApiFC49F014"
+       },
+       "/",
+       {
+        "Ref": "MomentumApiDeploymentStageprod51CEF43D"
+       },
+       "/PUT/profile"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/profile/PUT/ApiPermission.MomentumStackMomentumApi02212DE2.PUT..profile"
+   }
+  },
+  "MomentumApiprofilePUTApiPermissionTestMomentumStackMomentumApi02212DE2PUTprofileC5303D21": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProfileHandler493DBCF6",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:112157486325:",
+       {
+        "Ref": "MomentumApiFC49F014"
+       },
+       "/test-invoke-stage/PUT/profile"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/profile/PUT/ApiPermission.Test.MomentumStackMomentumApi02212DE2.PUT..profile"
+   }
+  },
+  "MomentumApiprofilePUT3A7AC79E": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "PUT",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ProfileHandler493DBCF6",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MomentumApiprofile42B756A6"
+    },
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/profile/PUT/Resource"
+   }
+  },
+  "MomentumApiprofileOPTIONS9CBF3329": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,PUT,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MomentumApiprofile42B756A6"
+    },
+    "RestApiId": {
+     "Ref": "MomentumApiFC49F014"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/Default/profile/OPTIONS/Resource"
+   }
+  },
+  "MomentumApiMomentumApiKeyB9571BFB": {
+   "Type": "AWS::ApiGateway::ApiKey",
+   "Properties": {
+    "Enabled": true,
+    "StageKeys": [
+     {
+      "RestApiId": {
+       "Ref": "MomentumApiFC49F014"
+      },
+      "StageName": {
+       "Ref": "MomentumApiDeploymentStageprod51CEF43D"
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/MomentumApiKey/Resource"
+   }
+  },
+  "MomentumApiMomentumUsagePlanA6261D42": {
+   "Type": "AWS::ApiGateway::UsagePlan",
+   "Properties": {
+    "ApiStages": [
+     {
+      "ApiId": {
+       "Ref": "MomentumApiFC49F014"
+      },
+      "Stage": {
+       "Ref": "MomentumApiDeploymentStageprod51CEF43D"
+      },
+      "Throttle": {}
+     }
+    ],
+    "Throttle": {
+     "BurstLimit": 100,
+     "RateLimit": 60
+    },
+    "UsagePlanName": "momentum-usage-plan"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/MomentumUsagePlan/Resource"
+   }
+  },
+  "MomentumApiMomentumUsagePlanUsagePlanKeyResourceMomentumStackMomentumApiMomentumApiKeyAC3F76F376A19DBD": {
+   "Type": "AWS::ApiGateway::UsagePlanKey",
+   "Properties": {
+    "KeyId": {
+     "Ref": "MomentumApiMomentumApiKeyB9571BFB"
+    },
+    "KeyType": "API_KEY",
+    "UsagePlanId": {
+     "Ref": "MomentumApiMomentumUsagePlanA6261D42"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/MomentumApi/MomentumUsagePlan/UsagePlanKeyResource:MomentumStackMomentumApiMomentumApiKeyAC3F76F3"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/+1ZUW/jNgz+LafHg+qt1wHD8pZ26VA0vWZObsAQFAVjs46usuRJdDqf4f9+kGQ7zq7rbus6rG2eYpES+ZGUSIl5F7377jD69g3c2YMkvT2QYhXVc4LklsOdva7TSkGu01VUL2AlcVmzAgwJElqdY8VGNVOQIxuxt4wzqgr3OWcNZ1YbenjGSkgpVHahU0eajX+9nk3i63jy84fJfME4K7RQdKYWIscYE71BU7HRDUiLnBnM9QbkTEuRVGzEUrRkdOU0iBwXeio2OCYyYlVSr9sZ8L7D0vCaQZr+JPUK5BwTrVIw1ZlK8Xc2WtZMuK/3W+SF0R8xcXYvgg3j6ZQ1V80VP7lR3jcNl5CvUojqKVRofkFjhVbL2oFLjCjc2lZYEmwOn3kBJFYS41I58DbA83KHgvhpqbz+Zc1QbYTRKkdFrZibljlALHUWI6EKer/nLMdcm2ouPvUeETnqshNBBhKhMmdaQmKDuzjXoFKJph2ZgHXoyckQ09LPesuuHsf8Ojudk2xYefWMzJ4OcX+9tc/CvL0pe1OezhSfG7t06L5naHJhXZZsuD26BmuRbDR2P9weRcdlcot0DBa5gDyqY+0rGVhb5pge+yJVGKESUYAcJ4kueweFOW7BOOkTeMNZDgoyTH0BEi5nL+sdWjU27dzOloWedSq6srWsWy4RJOszJYXCnte74UHmw3Ifw30BznkBJuzju3fOf++cvfmv1XxfWp1ZPJB90e2ULbTjfIHhS3KazgkIXd22O2ofS/7X0LxQs54zmlel1p+zcMQaLnVmo+ng3s1x4+ZGdVz6m6ofzoAIXfZwHQUCIdtGhEtHVpcmae/V3d15Z83yLxb1eQFMhrSTDErX2oBCZEB4B1VUx2hpXAgvspC6uvStDeuASZ1lQmVT3KBkI3Z5eur0EGQ4eGG0L4aJcl2TlI3IlNjwe9okJija9mwCoEDlP3rlzqn39ligEL0YAqG20+3w/bHQU52JBORZ+ocE+drp3tlbr/G5C2Mf9MEj8p8H3avwcnmMYTu6V1ro5HSU0HPcqiuA1jMw1EfxibjdZvMg+AXSWqfL2m3K7bnhbE1UBF5LEIowMzDYiXp7PqAQ51jF+FspjPOCb2f6E/u/FFvSWhvxyb3fh6OzbnVHgkFf1F+D7gX0Z/Ndi8FBitEWWtn21mQJqLQn21aCadkzMJAj+d5ZSF3tFr7YkfJ3hexjsI/BPrRPFlqfTYMIPvbww/oM+xa4nxJ4/IOFDGcS3L8dw/+P1kYTubtYzValsTQVuejStwHC7biDPS6ErzDDqtZL3xmcY9U027Lji5DvIbr1QmU79eDkRl2WVJTU8FlFa62+OYoOD6Mf3ny0Qhy0jc6o/U/nM6gTRbFmGwAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MomentumStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "MomentumApiEndpoint5CE34978": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "MomentumApiFC49F014"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "MomentumApiDeploymentStageprod51CEF43D"
+      },
+      "/"
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
