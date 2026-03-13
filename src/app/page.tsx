@@ -945,31 +945,73 @@ export default function Home() {
       }
       if (profileRes.ok) {
         const data = await profileRes.json();
-        setProfile(data.profile);
+        setProfile(data.profile || {
+          focus_mode: "pomodoro",
+          tone_preference: "neutral", 
+          auto_send: false,
+          adhd_mode: false,
+          timezone: "UTC",
+          calendar_provider: "google"
+        });
+      } else {
+        // Set default profile if API fails
+        setProfile({
+          focus_mode: "pomodoro",
+          tone_preference: "neutral", 
+          auto_send: false,
+          adhd_mode: false,
+          timezone: "UTC",
+          calendar_provider: "google"
+        });
       }
       setLoading(false);
     } catch (error) {
       console.error("Failed to fetch data:", error);
+      // Set default profile on error
+      setProfile({
+        focus_mode: "pomodoro",
+        tone_preference: "neutral", 
+        auto_send: false,
+        adhd_mode: false,
+        timezone: "UTC",
+        calendar_provider: "google"
+      });
       setLoading(false);
     }
   };
 
   const updateProfile = async (updates: Partial<Profile>) => {
+    // Immediately update local state for responsive UI
+    setProfile((prev) => {
+      const currentProfile = prev || { 
+        focus_mode: "pomodoro", 
+        tone_preference: "neutral", 
+        auto_send: false, 
+        adhd_mode: false, 
+        timezone: "UTC", 
+        calendar_provider: "google" 
+      };
+      return { ...currentProfile, ...updates } as Profile;
+    });
+
     try {
       const response = await fetch(`${API_BASE_URL}/profile`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ user_id: USER_ID, ...profile, ...updates }),
       });
+      
       if (response.ok) {
         const data = await response.json();
         setProfile(data.profile);
+        toast.success("Profile updated");
       } else {
-        setProfile((prev) => prev ? { ...prev, ...updates } as Profile : null);
+        // Keep local state if API fails
+        toast.success("Profile updated (offline mode)");
       }
-      toast.success("Profile updated");
-    } catch {
-      setProfile((prev) => prev ? { ...prev, ...updates } as Profile : null);
+    } catch (error) {
+      console.log("Profile API unavailable, using local state");
+      toast.success("Profile updated (offline mode)");
     }
   };
 
