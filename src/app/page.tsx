@@ -1024,7 +1024,7 @@ export default function Home() {
   };
 
   return (
-    <div className={cn("flex min-h-screen", "bg-background")}>
+    <div className={cn("min-h-screen", "bg-background")}>
       <Sidebar 
         active={activeSection} 
         onNavigate={setActiveSection} 
