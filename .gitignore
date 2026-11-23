@@ -71,3 +71,5 @@ infra/test_*.py
 infra/cdk.out*/
 infra/.venv/
 infra/__pycache__/
+# Local Python bytecode
+__pycache__/

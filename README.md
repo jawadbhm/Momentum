@@ -10,7 +10,11 @@ Momentum is the world's first **neuro-adaptive interface** for the enterprise. I
 
 ## 🚀 Live Demo
 
-**[Try Momentum Live →](https://momentum-t55p.vercel.app/)**
+**[Open the requirements workspace](https://momentum-t55p.vercel.app/workspace)**
+
+Review a sample BRD, RACI, milestone schedule, dependency log, or before-and-after QA trace. Download the BRD as Markdown and the tracker as CSV. The [benchmark scorecard](https://momentum-t55p.vercel.app/workspace?view=evaluation) documents the 30-case suite. The [workspace guide](docs/requirements-workspace.md) covers the Bedrock connection, benchmark, and user pilot.
+
+[Original workplace demo](https://momentum-t55p.vercel.app/dashboard)
 
 ## ⚡ Key Features
 
@@ -29,7 +33,7 @@ Built entirely on **AWS Free Tier** using:
 - **AI**: Amazon Bedrock (Claude 3 Haiku + Nova Micro) via Strands Agents SDK
 - **Infrastructure**: AWS CDK for Infrastructure as Code
 
-## 🎯 Impact
+## 🎯 Original prototype estimates
 
 - **Context Switches**: -40% (fewer interruptions)
 - **Task Completion**: +30% (structured time blocks)

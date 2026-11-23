@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Brain, Shield, Calendar, Zap, ExternalLink } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 export default function LandingPage() {
   return (
@@ -19,10 +18,10 @@ export default function LandingPage() {
           </div>
           <div className="flex items-center gap-4">
             <Link 
-              href="/dashboard" 
+              href="/workspace"
               className="px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
             >
-              Try Demo
+              Requirements Workspace
             </Link>
           </div>
         </div>
@@ -33,25 +32,27 @@ export default function LandingPage() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-8">
             <Zap size={16} />
-            Built for AWS AIdeas 2026
+            Amazon 10,000 AIdeas Semifinalist
           </div>
           
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
-            Your Nervous System Buffer
+            From stakeholder request to delivery plan
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-            Momentum is the world's first <strong className="text-foreground">neuro-adaptive interface</strong> for the enterprise. 
-            It intercepts workplace communication and reformats it to match your cognitive profile.
+            Turn emails, threads, and meeting notes into a requirements brief, a RACI matrix, and a delivery plan with a QA review.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link 
-              href="/dashboard" 
+              href="/workspace"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold text-lg hover:bg-primary/90 transition-all duration-200 hover:scale-105"
             >
-              Try Live Demo
+              Try Requirements Demo
               <ArrowRight size={20} />
+            </Link>
+            <Link href="/dashboard" className="px-5 py-3 rounded-lg border border-border hover:bg-accent transition-colors">
+              Original Dashboard
             </Link>
           </div>
         </div>
@@ -61,7 +62,7 @@ export default function LandingPage() {
       <section className="py-20 px-6 bg-card/30">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">The Problem</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">The original AIdeas prototype</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               For the 20% of knowledge workers with ADHD, Autism, or Dyslexia, vague or aggressive workplace communication 
               causes executive dysfunction and profound burnout.
@@ -73,7 +74,7 @@ export default function LandingPage() {
               <div className="text-4xl mb-4">😰</div>
               <h3 className="text-xl font-semibold mb-3 text-rose-400">Cognitive Overload</h3>
               <p className="text-muted-foreground">
-                A single "URGENT!!" Slack notification at 4:55 PM isn't just a ping—it's a cortisol spike that can derail your entire day.
+                An urgent Slack notification late in the day can disrupt focus for the rest of the afternoon.
               </p>
             </div>
             
@@ -81,7 +82,7 @@ export default function LandingPage() {
               <div className="text-4xl mb-4">🔍</div>
               <h3 className="text-xl font-semibold mb-3 text-amber-400">Hidden Context</h3>
               <p className="text-muted-foreground">
-                Brilliant engineers miss deadlines not because they can't code, but because instructions are buried in walls of ambiguous text.
+                Ambiguous requests bury requirements and make it harder for engineers to meet deadlines.
               </p>
             </div>
           </div>

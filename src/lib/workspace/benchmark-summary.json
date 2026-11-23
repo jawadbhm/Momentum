@@ -1,0 +1,15 @@
+{
+  "status": "pending",
+  "case_count": 30,
+  "domains": [
+    "Business operations",
+    "Finance operations",
+    "IT service operations",
+    "Launch operations",
+    "People operations",
+    "Sales operations"
+  ],
+  "suite_sha256": "309cd0c039656a8c3f19028e5e63a9dcc367be975c6471bfb589eef850418fdb",
+  "paired_cases": 0,
+  "arms": null
+}

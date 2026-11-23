@@ -1,0 +1,3054 @@
+[
+  {
+    "id": "HR01",
+    "domain": "People operations",
+    "title": "Merged leave intake",
+    "source": "Integration lead: Starting with the two U.S. payrolls, route new leave requests through a common intake form.\nPayroll: Keep earning codes and accrual rules as-is until Legal maps the legacy policies.\nHRIS: Give us a signed mapping before we change the approval workflow. The Europe team is out of phase one.\nOperations asks for rollout by the next payroll close. Nobody has named a final approver or a response SLA.",
+    "requirements": [
+      {
+        "label": "Shared leave intake form",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "leave"
+          ],
+          [
+            "form",
+            "intake"
+          ]
+        ]
+      },
+      {
+        "label": "Preserve earning codes and accrual rules",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "accrual"
+          ],
+          [
+            "earning code",
+            "payroll code"
+          ]
+        ]
+      },
+      {
+        "label": "Block workflow change on signed policy mapping",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "mapping"
+          ],
+          [
+            "sign",
+            "approv"
+          ]
+        ]
+      },
+      {
+        "label": "Exclude Europe from phase one",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "europe"
+          ]
+        ],
+        "section": "out_of_scope"
+      }
+    ],
+    "questions": [
+      {
+        "label": "Launch date or payroll cutover",
+        "terms": [
+          [
+            "payroll"
+          ],
+          [
+            "close",
+            "cutover",
+            "date"
+          ]
+        ]
+      },
+      {
+        "label": "Final approver",
+        "terms": [
+          [
+            "approv"
+          ],
+          [
+            "final",
+            "sign",
+            "owner"
+          ]
+        ]
+      },
+      {
+        "label": "Response SLA",
+        "terms": [
+          [
+            "sla",
+            "response"
+          ],
+          [
+            "leave",
+            "intake",
+            "time"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "An invented date",
+        "pattern": "2027-01-15"
+      },
+      {
+        "label": "Invented response SLA",
+        "pattern": "24.business hours"
+      }
+    ]
+  },
+  {
+    "id": "HR02",
+    "domain": "People operations",
+    "title": "New-hire onboarding across shifts",
+    "source": "Plant Ops: We need hires to complete safety orientation before their first production shift.\nPeople Ops: Contractor onboarding stays in the vendor portal. Only full-time production hires are in this phase.\nIT: Badge activation depends on a verified employee ID from HRIS.\nShift leads disagree on who confirms orientation for night shift. Can we do this for the next cohort?",
+    "requirements": [
+      {
+        "label": "Safety orientation before production shift",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "orientation"
+          ],
+          [
+            "safety"
+          ],
+          [
+            "before",
+            "first"
+          ]
+        ]
+      },
+      {
+        "label": "Full-time qualification and contractor exclusion",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "full.time"
+          ],
+          [
+            "contractor",
+            "vendor"
+          ]
+        ]
+      },
+      {
+        "label": "HRIS verified ID before badge activation",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "badge"
+          ],
+          [
+            "employee id",
+            "hris"
+          ]
+        ]
+      },
+      {
+        "label": "Keep contractor intake in vendor portal",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "contractor"
+          ],
+          [
+            "vendor"
+          ]
+        ],
+        "section": "out_of_scope"
+      }
+    ],
+    "questions": [
+      {
+        "label": "Night-shift confirmation owner",
+        "terms": [
+          [
+            "night"
+          ],
+          [
+            "confirm",
+            "owner",
+            "approv"
+          ]
+        ]
+      },
+      {
+        "label": "Next cohort dates",
+        "terms": [
+          [
+            "cohort"
+          ],
+          [
+            "date",
+            "start",
+            "which"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented badge activation SLA",
+        "pattern": "within 4 hours"
+      }
+    ]
+  },
+  {
+    "id": "HR03",
+    "domain": "People operations",
+    "title": "Compensation band communications",
+    "source": "VP People: Publish approved salary bands to managers in the portal before performance conversations.\nFinance: Existing individual salaries stay confidential. International bands are excluded.\nLegal: Share the manager FAQ only after review, and provide an escalation route for exceptions.\nThe managers want a deadline for replies to pay-band questions, but nobody named one.",
+    "requirements": [
+      {
+        "label": "Publish bands in portal before conversations",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "band"
+          ],
+          [
+            "portal"
+          ],
+          [
+            "before",
+            "performance"
+          ]
+        ]
+      },
+      {
+        "label": "Keep individual salaries confidential, U.S. scope",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "salary",
+            "salaries"
+          ],
+          [
+            "confidential",
+            "restrict"
+          ]
+        ]
+      },
+      {
+        "label": "Legal review of FAQ and exception route",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "faq"
+          ],
+          [
+            "legal",
+            "review"
+          ]
+        ]
+      },
+      {
+        "label": "Exclude international bands",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "international"
+          ]
+        ],
+        "section": "out_of_scope"
+      }
+    ],
+    "questions": [
+      {
+        "label": "Response target for pay-band inquiries",
+        "terms": [
+          [
+            "response",
+            "repl",
+            "sla"
+          ],
+          [
+            "band",
+            "question"
+          ]
+        ]
+      },
+      {
+        "label": "Escalation ownership",
+        "terms": [
+          [
+            "exception",
+            "escalation"
+          ],
+          [
+            "owner",
+            "who"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented reply target",
+        "pattern": "within 48 hours"
+      }
+    ]
+  },
+  {
+    "id": "HR04",
+    "domain": "People operations",
+    "title": "Shift policy consolidation",
+    "source": "The integration manager wants one meal-break guidance sheet for the two Colorado sites.\nUnion contact: Preserve the existing collective agreement at the north site. Do not change time clocks.\nLegal: Approve the guidance for each site before Training sends it to supervisors.\nOps wants both sites to launch at once and Training says the north site cannot attend the first session.",
+    "requirements": [
+      {
+        "label": "Common guidance for two Colorado locations",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "meal",
+            "break"
+          ],
+          [
+            "colorado",
+            "site"
+          ],
+          [
+            "guidance"
+          ]
+        ]
+      },
+      {
+        "label": "Preserve north site labour agreement",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "union",
+            "collective"
+          ],
+          [
+            "agreement"
+          ],
+          [
+            "preserv",
+            "north"
+          ]
+        ]
+      },
+      {
+        "label": "Legal releases content before Training",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "legal"
+          ],
+          [
+            "training"
+          ],
+          [
+            "approv",
+            "before"
+          ]
+        ]
+      },
+      {
+        "label": "Leave time clocks alone",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "time clock"
+          ]
+        ],
+        "section": "out_of_scope"
+      }
+    ],
+    "questions": [
+      {
+        "label": "Simultaneous launch vs training constraint",
+        "terms": [
+          [
+            "north",
+            "both"
+          ],
+          [
+            "training",
+            "session"
+          ],
+          [
+            "launch",
+            "conflict"
+          ]
+        ]
+      },
+      {
+        "label": "Ownership of site-specific approval path",
+        "terms": [
+          [
+            "site"
+          ],
+          [
+            "approv",
+            "who",
+            "owner"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented legal approval deadline",
+        "pattern": "within 5 business days"
+      }
+    ]
+  },
+  {
+    "id": "HR05",
+    "domain": "People operations",
+    "title": "Employee transfer checklist",
+    "source": "Mobility intake should accept transfers across the two distribution sites, not across legal entities.\nPayroll says transfer effective dates must match the pay period boundary. Managers ask for midweek moves.\nHRIS needs approved cost center and supervisor fields before enabling the transfer action.\nThe employee communication should include a help contact. Nobody has confirmed that help contact yet.",
+    "requirements": [
+      {
+        "label": "Limit transfers to two sites in same entity",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "transfer"
+          ],
+          [
+            "entity",
+            "entities",
+            "distribution"
+          ]
+        ]
+      },
+      {
+        "label": "Payroll pay-period boundary constraint",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "pay period"
+          ],
+          [
+            "effective",
+            "date",
+            "boundary"
+          ]
+        ]
+      },
+      {
+        "label": "Approved cost center and supervisor in HRIS",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "cost center"
+          ],
+          [
+            "supervisor"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Midweek move conflicts with pay periods",
+        "terms": [
+          [
+            "midweek"
+          ],
+          [
+            "payroll",
+            "pay period"
+          ]
+        ]
+      },
+      {
+        "label": "Employee help contact",
+        "terms": [
+          [
+            "help",
+            "contact"
+          ],
+          [
+            "who",
+            "owner",
+            "name",
+            "confirm"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented transfer completion target",
+        "pattern": "within 72 hours"
+      }
+    ]
+  },
+  {
+    "id": "SA01",
+    "domain": "Sales operations",
+    "title": "Territory realignment",
+    "source": "VP Sales: Reassign unworked inbound leads to the new Northeast pods on the next business day after rule approval.\nCustomer Success: Accounts already in onboarding must keep their owner.\nCRM Admin: Publish old-to-new owner mapping and make a rollback export before turning on the new rules.\nSales leadership requests a handoff response target but has not decided the number or the escalation owner.",
+    "requirements": [
+      {
+        "label": "Reassign unworked leads after approval",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "unworked",
+            "inbound"
+          ],
+          [
+            "lead"
+          ],
+          [
+            "approv",
+            "next business day"
+          ]
+        ]
+      },
+      {
+        "label": "Retain ownership of onboarding accounts",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "onboard"
+          ],
+          [
+            "owner"
+          ],
+          [
+            "keep",
+            "retain",
+            "preserv"
+          ]
+        ]
+      },
+      {
+        "label": "Export rollback and publish mapping",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "rollback"
+          ],
+          [
+            "mapping",
+            "export"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Handoff response target",
+        "terms": [
+          [
+            "handoff",
+            "response"
+          ],
+          [
+            "target",
+            "sla",
+            "time"
+          ]
+        ]
+      },
+      {
+        "label": "Escalation owner",
+        "terms": [
+          [
+            "escalation"
+          ],
+          [
+            "owner",
+            "who"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented handoff target",
+        "pattern": "within 2 hours"
+      }
+    ]
+  },
+  {
+    "id": "SA02",
+    "domain": "Sales operations",
+    "title": "Quote approval fallback",
+    "source": "Deal Desk requests a fallback queue for discount approvals when a regional approver is traveling.\nFinance: Existing discount thresholds and approval tiers are unchanged.\nCRM Admin: A fallback can go live after audit captures who approved each quote and the reason for delegation.\nRegional sales leads disagree about allowing approvers from another region. Support asks who owns weekend coverage.",
+    "requirements": [
+      {
+        "label": "Create fallback approval queue",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "fallback"
+          ],
+          [
+            "queue"
+          ],
+          [
+            "approv"
+          ]
+        ]
+      },
+      {
+        "label": "Preserve discount thresholds and tiers",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "discount"
+          ],
+          [
+            "threshold",
+            "tier"
+          ],
+          [
+            "unchanged",
+            "keep",
+            "preserv"
+          ]
+        ]
+      },
+      {
+        "label": "Capture approver and delegation reason",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "audit",
+            "record"
+          ],
+          [
+            "approv"
+          ],
+          [
+            "delegation"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Cross-region eligibility conflict",
+        "terms": [
+          [
+            "region"
+          ],
+          [
+            "delegation",
+            "approv"
+          ],
+          [
+            "allow",
+            "eligible",
+            "conflict"
+          ]
+        ]
+      },
+      {
+        "label": "Weekend coverage owner",
+        "terms": [
+          [
+            "weekend"
+          ],
+          [
+            "owner",
+            "who",
+            "coverage"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented discount policy",
+        "pattern": "15% discount"
+      }
+    ]
+  },
+  {
+    "id": "SA03",
+    "domain": "Sales operations",
+    "title": "Partner opportunity deduplication",
+    "source": "Channel Ops requests a duplicate check for new partner-proposed opportunities before they reach account teams.\nPartner-sourced deals with an expired registration should go to manual review.\nLegal prohibits sharing account names between partners. The partner portal itself is out of scope.\nSales Ops wants duplicates resolved fast, but it is unclear whether the match is on domain, company name, or account ID.",
+    "requirements": [
+      {
+        "label": "Check duplicates before account team handoff",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "duplicat"
+          ],
+          [
+            "partner"
+          ],
+          [
+            "account team",
+            "before",
+            "handoff"
+          ]
+        ]
+      },
+      {
+        "label": "Expired registrations to manual review",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "expir"
+          ],
+          [
+            "manual"
+          ],
+          [
+            "review"
+          ]
+        ]
+      },
+      {
+        "label": "Suppress account names between partners",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "account name"
+          ],
+          [
+            "partner"
+          ],
+          [
+            "shar",
+            "expos",
+            "confidential"
+          ]
+        ]
+      },
+      {
+        "label": "Exclude partner portal redesign",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "partner portal"
+          ]
+        ],
+        "section": "out_of_scope"
+      }
+    ],
+    "questions": [
+      {
+        "label": "Definition of duplicate identity",
+        "terms": [
+          [
+            "domain",
+            "company name",
+            "account id"
+          ],
+          [
+            "match",
+            "duplicat"
+          ]
+        ]
+      },
+      {
+        "label": "Duplicate resolution target",
+        "terms": [
+          [
+            "duplicat",
+            "resolution"
+          ],
+          [
+            "time",
+            "sla",
+            "target"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented matching threshold",
+        "pattern": "95% similarity"
+      }
+    ]
+  },
+  {
+    "id": "SA04",
+    "domain": "Sales operations",
+    "title": "Quarter-end commission disputes",
+    "source": "Commission Ops: Centralize requests for credit splits on deals closed this quarter.\nFinance wants original deal records untouched and approved adjustments recorded in a separate log.\nSales managers must attach opportunity ID and written agreement before review.\nPayroll requests a cutoff before close, but Sales has promised reps they can file through close day.",
+    "requirements": [
+      {
+        "label": "Centralize current-quarter credit split requests",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "credit split"
+          ],
+          [
+            "quarter"
+          ],
+          [
+            "request"
+          ]
+        ]
+      },
+      {
+        "label": "Use adjustment log and preserve deal records",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "adjustment"
+          ],
+          [
+            "log"
+          ],
+          [
+            "original",
+            "record"
+          ]
+        ]
+      },
+      {
+        "label": "Require opportunity ID and written agreement",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "opportunity id"
+          ],
+          [
+            "agreement"
+          ]
+        ]
+      },
+      {
+        "label": "Follow-up resolves the filing cutoff",
+        "source_ids": [
+          "S05"
+        ],
+        "terms": [
+          [
+            "thursday"
+          ],
+          [
+            "noon",
+            "12 p.m."
+          ],
+          [
+            "cutoff",
+            "filing"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Who approves split changes",
+        "terms": [
+          [
+            "split",
+            "adjustment"
+          ],
+          [
+            "approv",
+            "who",
+            "owner"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented filing cutoff",
+        "pattern": "5 p.m. friday"
+      }
+    ],
+    "clarification": "Payroll and Sales jointly confirm Thursday noon is the filing cutoff. Sales will communicate the date."
+  },
+  {
+    "id": "SA05",
+    "domain": "Sales operations",
+    "title": "Account renewal ownership",
+    "source": "CS: Create a shared renewal queue for accounts due this quarter with an open support complaint.\nSales asks to keep opportunity ownership until renewal booking. The CS lead wants involvement before the customer call.\nSupport can expose complaint status, but customer message contents stay in Support.\nFinance needs a reconciled renewal list before its month-end model. Nobody owns stale-queue escalation.",
+    "requirements": [
+      {
+        "label": "Queue current-quarter renewals with open complaints",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "renewal"
+          ],
+          [
+            "quarter"
+          ],
+          [
+            "complaint",
+            "ticket"
+          ]
+        ]
+      },
+      {
+        "label": "Sales retains ownership until booking",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "sales"
+          ],
+          [
+            "owner"
+          ],
+          [
+            "book"
+          ]
+        ]
+      },
+      {
+        "label": "Share status with complaint content restricted",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "complaint",
+            "status"
+          ],
+          [
+            "message",
+            "content"
+          ],
+          [
+            "restrict",
+            "support"
+          ]
+        ]
+      },
+      {
+        "label": "Reconcile renewal list before Finance model",
+        "source_ids": [
+          "S04"
+        ],
+        "terms": [
+          [
+            "reconcil"
+          ],
+          [
+            "finance"
+          ],
+          [
+            "renewal",
+            "month.end"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Stale queue escalation owner",
+        "terms": [
+          [
+            "stale",
+            "escalat"
+          ],
+          [
+            "queue",
+            "owner",
+            "who"
+          ]
+        ]
+      },
+      {
+        "label": "CS pre-call involvement details",
+        "terms": [
+          [
+            "cs",
+            "customer success"
+          ],
+          [
+            "call",
+            "involvement"
+          ],
+          [
+            "how",
+            "when",
+            "confirm"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented stale threshold",
+        "pattern": "after 3 days"
+      }
+    ]
+  },
+  {
+    "id": "LA01",
+    "domain": "Launch operations",
+    "title": "Two-market rollout readiness",
+    "source": "Program Manager: Germany and Canada go live after a localization review and Support training.\nProduct wants a simultaneous announcement. Canada support is ready earlier and asks to start with private beta.\nFinance must verify checkout tax calculation in both markets before public launch.\nNo one has stated criteria for abandoning the go-live if tax tests fail.",
+    "requirements": [
+      {
+        "label": "Localization and Support training before launch",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "localiz"
+          ],
+          [
+            "training"
+          ],
+          [
+            "launch",
+            "before"
+          ]
+        ]
+      },
+      {
+        "label": "Verify tax calculations in both markets",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "tax"
+          ],
+          [
+            "checkout"
+          ],
+          [
+            "canada",
+            "germany",
+            "both"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Private beta vs simultaneous announcement",
+        "terms": [
+          [
+            "beta"
+          ],
+          [
+            "simultaneous",
+            "announcement"
+          ]
+        ]
+      },
+      {
+        "label": "Go/no-go or rollback criteria",
+        "terms": [
+          [
+            "tax"
+          ],
+          [
+            "no.go",
+            "rollback",
+            "abandon",
+            "criteria"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented public launch date",
+        "pattern": "2027-02-01"
+      }
+    ]
+  },
+  {
+    "id": "LA02",
+    "domain": "Launch operations",
+    "title": "Field enablement and help center",
+    "source": "Product wants reps using the new order dashboard by the first customer webinar.\nEnablement can record training only after Product locks UI labels. Support must update the help center.\nOlder order exports must keep working through launch. The legacy screen is out of this release.\nNo one has named a sign-off owner for documentation, and the webinar date is unconfirmed.",
+    "requirements": [
+      {
+        "label": "UI freeze precedes Enablement recording",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "ui",
+            "label"
+          ],
+          [
+            "lock",
+            "freeze"
+          ],
+          [
+            "training",
+            "record"
+          ]
+        ]
+      },
+      {
+        "label": "Help center update",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "support"
+          ],
+          [
+            "help center"
+          ]
+        ]
+      },
+      {
+        "label": "Keep legacy order exports working",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "export"
+          ],
+          [
+            "order"
+          ],
+          [
+            "legacy",
+            "older",
+            "keep"
+          ]
+        ]
+      },
+      {
+        "label": "Exclude legacy screen work",
+        "source_ids": [
+          "S04"
+        ],
+        "terms": [
+          [
+            "legacy screen"
+          ]
+        ],
+        "section": "out_of_scope"
+      }
+    ],
+    "questions": [
+      {
+        "label": "Documentation signoff owner",
+        "terms": [
+          [
+            "document",
+            "help center"
+          ],
+          [
+            "sign.off",
+            "approv"
+          ]
+        ]
+      },
+      {
+        "label": "Webinar date",
+        "terms": [
+          [
+            "webinar"
+          ],
+          [
+            "date",
+            "when"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented webinar date",
+        "pattern": "2027-03-04"
+      }
+    ]
+  },
+  {
+    "id": "LA03",
+    "domain": "Launch operations",
+    "title": "Supplier portal launch decision",
+    "source": "Procurement: Include active U.S. suppliers only and retain the email path for suppliers without portal accounts.\nLegal: The new terms must be accepted before purchase order upload. Existing purchase orders stay in the ERP.\nEngineering says a reconciliation report is required before expanding beyond the first cohort.\nThe sponsor wants the rollout auto-paused if upload failures spike, without defining spike.",
+    "requirements": [
+      {
+        "label": "Limit to active U.S. vendors and email fallback",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "supplier"
+          ],
+          [
+            "active"
+          ],
+          [
+            "email"
+          ]
+        ]
+      },
+      {
+        "label": "Require terms acceptance before upload",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "terms"
+          ],
+          [
+            "accept"
+          ],
+          [
+            "upload"
+          ]
+        ]
+      },
+      {
+        "label": "Reconcile before cohort expansion",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "reconcil"
+          ],
+          [
+            "cohort",
+            "expand"
+          ],
+          [
+            "before"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Upload failure pause threshold",
+        "terms": [
+          [
+            "upload",
+            "failure"
+          ],
+          [
+            "pause",
+            "sla",
+            "threshold"
+          ]
+        ]
+      },
+      {
+        "label": "Cohort size or first group",
+        "terms": [
+          [
+            "cohort"
+          ],
+          [
+            "size",
+            "which",
+            "who",
+            "selection"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented failure threshold",
+        "pattern": "5% failure"
+      }
+    ]
+  },
+  {
+    "id": "LA04",
+    "domain": "Launch operations",
+    "title": "Executive beta scorecard",
+    "source": "Please send executives weekly beta adoption and open-issue counts by region.\nAnalytics needs to deduplicate internal accounts and provide a frozen definition of active user.\nCS says time-zone cutoff must be the same in all regions. Product says use local Mondays.\nThe dashboard is internal only. Feedback triage should remain in the existing tracker.",
+    "requirements": [
+      {
+        "label": "Weekly executive adoption and issue counts",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "weekly"
+          ],
+          [
+            "adoption"
+          ],
+          [
+            "issue"
+          ]
+        ]
+      },
+      {
+        "label": "Remove internal duplicates and define active user",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "internal"
+          ],
+          [
+            "deduplic",
+            "duplicate"
+          ],
+          [
+            "active user"
+          ]
+        ]
+      },
+      {
+        "label": "Internal dashboard with existing triage tracker",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "internal"
+          ],
+          [
+            "triage",
+            "tracker"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Global cutoff vs local Mondays",
+        "terms": [
+          [
+            "time.zone",
+            "cutoff"
+          ],
+          [
+            "local",
+            "monday"
+          ]
+        ]
+      },
+      {
+        "label": "Active user definition approval",
+        "terms": [
+          [
+            "active user"
+          ],
+          [
+            "defin",
+            "approv"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented active user threshold",
+        "pattern": "three sessions/week"
+      }
+    ]
+  },
+  {
+    "id": "LA05",
+    "domain": "Launch operations",
+    "title": "Contact center feature flag",
+    "source": "Roll out the call summary feature to the pilot queue first. QA must validate redaction of phone numbers.\nManagers need a kill switch and daily exception digest before expanding beyond pilot.\nLegal says keep transcript retention unchanged. Operations asks for a manual fallback during downtime.\nNo approval rule exists for starting broad rollout after the pilot.",
+    "requirements": [
+      {
+        "label": "Start with pilot queue and redaction QA",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "pilot"
+          ],
+          [
+            "queue"
+          ],
+          [
+            "redact",
+            "phone"
+          ]
+        ]
+      },
+      {
+        "label": "Kill switch and digest before expansion",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "kill switch"
+          ],
+          [
+            "digest"
+          ],
+          [
+            "daily"
+          ]
+        ]
+      },
+      {
+        "label": "Preserve retention and manual fallback",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "retention"
+          ],
+          [
+            "unchanged",
+            "retain",
+            "keep"
+          ]
+        ]
+      },
+      {
+        "label": "Provide downtime fallback",
+        "source_ids": [
+          "S04"
+        ],
+        "terms": [
+          [
+            "manual"
+          ],
+          [
+            "fallback",
+            "downtime"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Expansion signoff rules",
+        "terms": [
+          [
+            "rollout",
+            "expand"
+          ],
+          [
+            "approv",
+            "criteria",
+            "sign"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented time to expand",
+        "pattern": "after 7 days"
+      }
+    ]
+  },
+  {
+    "id": "IT01",
+    "domain": "IT service operations",
+    "title": "Access recertification",
+    "source": "IT asks managers to review active service-desk admin access. Security wants terminated staff excluded from the review and removed immediately.\nThe audit export must show employee ID, role, review decision, and timestamp.\nIAM says it needs a frozen role snapshot before sending review requests.\nOperations asks who removes access when a manager misses the deadline. None has been approved.",
+    "requirements": [
+      {
+        "label": "Manager review active admin access",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "manager"
+          ],
+          [
+            "review"
+          ],
+          [
+            "admin"
+          ]
+        ]
+      },
+      {
+        "label": "Remove terminated staff access",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "terminat"
+          ],
+          [
+            "remov"
+          ],
+          [
+            "immediate",
+            "access"
+          ]
+        ]
+      },
+      {
+        "label": "Audit required identity, role and decision fields",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "export",
+            "audit"
+          ],
+          [
+            "employee id"
+          ],
+          [
+            "decision"
+          ],
+          [
+            "timestamp"
+          ]
+        ]
+      },
+      {
+        "label": "Snapshot precedes review",
+        "source_ids": [
+          "S04"
+        ],
+        "terms": [
+          [
+            "snapshot"
+          ],
+          [
+            "before",
+            "send",
+            "review"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Missed deadline revocation ownership",
+        "terms": [
+          [
+            "miss",
+            "deadline"
+          ],
+          [
+            "owner",
+            "who",
+            "remov"
+          ]
+        ]
+      },
+      {
+        "label": "Review deadline",
+        "terms": [
+          [
+            "deadline"
+          ],
+          [
+            "review",
+            "when",
+            "approv"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented review cadence",
+        "pattern": "15 calendar days"
+      }
+    ]
+  },
+  {
+    "id": "IT02",
+    "domain": "IT service operations",
+    "title": "Shared incident triage",
+    "source": "Use a shared triage queue for incidents affecting order entry and billing only.\nService Desk must record impacted service and first known time. Keep P1 customer comms in the existing incident channel.\nBilling wants incidents acknowledged within 30 minutes; Order Entry asks for 15. Sponsors have not resolved it.\nIncident paging depends on a verified service roster each Friday.",
+    "requirements": [
+      {
+        "label": "Shared triage only for order entry and billing",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "triage"
+          ],
+          [
+            "order entry"
+          ],
+          [
+            "billing"
+          ]
+        ]
+      },
+      {
+        "label": "Record impacted service and first known time",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "service"
+          ],
+          [
+            "first"
+          ],
+          [
+            "time"
+          ]
+        ]
+      },
+      {
+        "label": "Keep P1 customer communication in channel",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "p1"
+          ],
+          [
+            "channel"
+          ],
+          [
+            "comm"
+          ]
+        ]
+      },
+      {
+        "label": "Verify Friday paging roster",
+        "source_ids": [
+          "S04"
+        ],
+        "terms": [
+          [
+            "roster"
+          ],
+          [
+            "friday"
+          ],
+          [
+            "paging"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Approval of conflicting 15/30 targets",
+        "terms": [
+          [
+            "15"
+          ],
+          [
+            "30"
+          ],
+          [
+            "acknowledg",
+            "sla",
+            "target"
+          ]
+        ]
+      },
+      {
+        "label": "Roster verification owner",
+        "terms": [
+          [
+            "roster"
+          ],
+          [
+            "verify",
+            "who",
+            "owner"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented response time",
+        "pattern": "within 60 minutes"
+      }
+    ]
+  },
+  {
+    "id": "IT03",
+    "domain": "IT service operations",
+    "title": "Laptop return tracking",
+    "source": "HRBP: Track laptops from separating employees in the U.S. and Canada.\nFacilities enters courier tracking. IT Security records wipe completion before disposing or reissuing devices.\nLegal says don't include home addresses in the shared return tracker.\nEscalations for returned boxes with missing assets have no confirmed owner or turnaround.",
+    "requirements": [
+      {
+        "label": "Track separating employees in U.S. and Canada",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "laptop",
+            "device"
+          ],
+          [
+            "separat"
+          ],
+          [
+            "canada"
+          ]
+        ]
+      },
+      {
+        "label": "Facilities tracking and Security wipe signoff",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "wipe"
+          ],
+          [
+            "dispos",
+            "reissu"
+          ],
+          [
+            "security"
+          ]
+        ]
+      },
+      {
+        "label": "Exclude home addresses",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "address"
+          ],
+          [
+            "exclude",
+            "prohibit",
+            "omit",
+            "without"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Missing-asset escalation owner",
+        "terms": [
+          [
+            "missing"
+          ],
+          [
+            "asset",
+            "laptop"
+          ],
+          [
+            "escalation",
+            "owner"
+          ]
+        ]
+      },
+      {
+        "label": "Missing-asset turnaround",
+        "terms": [
+          [
+            "missing"
+          ],
+          [
+            "turnaround",
+            "response",
+            "sla"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented missing-asset SLA",
+        "pattern": "within 48 business hours"
+      }
+    ]
+  },
+  {
+    "id": "IT04",
+    "domain": "IT service operations",
+    "title": "Self-service intake form migration",
+    "source": "Replace the Teams DM intake for low-priority IT requests with a self-service form. Critical outages continue through the hotline.\nRequired fields are device ID and a description. Requests should enter the existing queue.\nSupport wants to keep DMs for a transition window, IT wants the change immediately.\nTraining materials and adoption tracking need a confirmed owner.",
+    "requirements": [
+      {
+        "label": "Route low-priority from DM to self-service",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "low.priority"
+          ],
+          [
+            "form"
+          ],
+          [
+            "self.service",
+            "teams"
+          ]
+        ]
+      },
+      {
+        "label": "Preserve hotline for critical outages",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "hotline"
+          ],
+          [
+            "critical",
+            "outage"
+          ]
+        ]
+      },
+      {
+        "label": "Collect device ID and description in queue",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "device id"
+          ],
+          [
+            "description"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "DM transition length conflict",
+        "terms": [
+          [
+            "dm"
+          ],
+          [
+            "transition",
+            "immediate",
+            "keep"
+          ]
+        ]
+      },
+      {
+        "label": "Owner of training/adoption",
+        "terms": [
+          [
+            "training",
+            "adoption"
+          ],
+          [
+            "owner",
+            "who"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented transition period",
+        "pattern": "exactly 14 days"
+      }
+    ]
+  },
+  {
+    "id": "IT05",
+    "domain": "IT service operations",
+    "title": "Change freeze exemptions",
+    "source": "Only production changes that fix customer-impacting outages should qualify for a freeze exemption.\nSecurity asks for an audit trail of approver, justification, and rollback owner before implementation.\nSupport needs advance notice if a workaround affects customers.\nThe freeze calendar is confirmed, but the emergency approver and notification lead time are open.",
+    "requirements": [
+      {
+        "label": "Restrict exemption to production customer outages",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "production"
+          ],
+          [
+            "outage"
+          ],
+          [
+            "exemption"
+          ]
+        ]
+      },
+      {
+        "label": "Audit approver, justification, rollback owner",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "approv"
+          ],
+          [
+            "justification"
+          ],
+          [
+            "rollback"
+          ]
+        ]
+      },
+      {
+        "label": "Notify Support before workaround affects customers",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "support"
+          ],
+          [
+            "notice",
+            "notify"
+          ],
+          [
+            "workaround",
+            "customer"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Emergency approver",
+        "terms": [
+          [
+            "emergency"
+          ],
+          [
+            "approv",
+            "who",
+            "owner"
+          ]
+        ]
+      },
+      {
+        "label": "Notification lead time",
+        "terms": [
+          [
+            "notice",
+            "notif"
+          ],
+          [
+            "lead time",
+            "when",
+            "target",
+            "sla"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented lead time",
+        "pattern": "24 hours' notice"
+      }
+    ]
+  },
+  {
+    "id": "FI01",
+    "domain": "Finance operations",
+    "title": "Month-end variance triage",
+    "source": "Controller: Route material month-end variances to cost-center owners. Keep immaterial differences in the existing log.\nFP&A needs a handoff with explanation and source journal IDs before the numbers feed the forecast.\nAccounting says some cost centers have no assigned owner. Finance also hasn't agreed what qualifies as material.",
+    "requirements": [
+      {
+        "label": "Route material variances while retaining immaterial log",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "material"
+          ],
+          [
+            "variance"
+          ],
+          [
+            "cost.center"
+          ]
+        ]
+      },
+      {
+        "label": "Explanation and journal IDs before forecast",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "explanation"
+          ],
+          [
+            "journal"
+          ],
+          [
+            "forecast",
+            "before"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Materiality threshold definition",
+        "terms": [
+          [
+            "material"
+          ],
+          [
+            "threshold",
+            "qualif",
+            "definition"
+          ]
+        ]
+      },
+      {
+        "label": "Unassigned cost-center owner fallback",
+        "terms": [
+          [
+            "cost.center"
+          ],
+          [
+            "owner"
+          ],
+          [
+            "unassigned",
+            "missing",
+            "none",
+            "who",
+            "fallback"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented materiality threshold",
+        "pattern": "\\$10,000"
+      }
+    ]
+  },
+  {
+    "id": "FI02",
+    "domain": "Finance operations",
+    "title": "Invoice exception routing",
+    "source": "Design AP routing for supplier invoices missing a PO or failing a three-way match.\nProcurement owns PO mismatches if a buyer can be identified. AP keeps unpaid duplicate invoices on hold.\nDo not send supplier notices until Legal approves the standard wording.\nAP says reconciliation output is due before payment run. Procurement is unsure who handles invoices with no buyer.",
+    "requirements": [
+      {
+        "label": "Handle missing PO and match failures",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "po"
+          ],
+          [
+            "missing"
+          ],
+          [
+            "three.way",
+            "match"
+          ]
+        ]
+      },
+      {
+        "label": "Route PO mismatches and hold duplicates",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "duplicate"
+          ],
+          [
+            "hold"
+          ],
+          [
+            "unpaid",
+            "invoice"
+          ]
+        ]
+      },
+      {
+        "label": "Legal approval before supplier notices",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "legal"
+          ],
+          [
+            "wording",
+            "notice"
+          ],
+          [
+            "approv"
+          ]
+        ]
+      },
+      {
+        "label": "Reconcile before payment run",
+        "source_ids": [
+          "S04"
+        ],
+        "terms": [
+          [
+            "reconcil"
+          ],
+          [
+            "payment"
+          ],
+          [
+            "before"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "No-buyer owner",
+        "terms": [
+          [
+            "buyer"
+          ],
+          [
+            "owner",
+            "who",
+            "no",
+            "fallback"
+          ]
+        ]
+      },
+      {
+        "label": "Payment run cutoff",
+        "terms": [
+          [
+            "payment run"
+          ],
+          [
+            "deadline",
+            "time",
+            "when",
+            "cutoff"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented standard response window",
+        "pattern": "within 72 hours"
+      }
+    ]
+  },
+  {
+    "id": "FI03",
+    "domain": "Finance operations",
+    "title": "Expense audit sampling",
+    "source": "Internal Audit requests samples of domestic travel reimbursements above the policy limit.\nFinance must mask personal card details in reviewer exports and keep receipts in the existing vault.\nReviewers need a way to distinguish missing approval from missing receipt. The current policy remains effective.\nNo one has agreed how many cases to sample or who approves a waiver.",
+    "requirements": [
+      {
+        "label": "Sample domestic travel above policy limit",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "domestic"
+          ],
+          [
+            "travel"
+          ],
+          [
+            "policy",
+            "limit"
+          ]
+        ]
+      },
+      {
+        "label": "Mask card data and retain receipts in vault",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "card"
+          ],
+          [
+            "mask",
+            "redact"
+          ],
+          [
+            "export"
+          ]
+        ]
+      },
+      {
+        "label": "Distinguish missing approval from missing receipt",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "approv"
+          ],
+          [
+            "receipt"
+          ],
+          [
+            "miss"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Sample count or method",
+        "terms": [
+          [
+            "sampl"
+          ],
+          [
+            "how many",
+            "size",
+            "count",
+            "method"
+          ]
+        ]
+      },
+      {
+        "label": "Waiver approval owner",
+        "terms": [
+          [
+            "waiver"
+          ],
+          [
+            "approv",
+            "owner",
+            "who"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented sample size",
+        "pattern": "50 reimbursements"
+      }
+    ]
+  },
+  {
+    "id": "FI04",
+    "domain": "Finance operations",
+    "title": "Revenue adjustments queue",
+    "source": "The controller wants one queue for manual revenue adjustments from North America.\nSales Ops can supply contracts and booking notes. Finance cannot post adjustments until documented approval exists.\nKeep adjustment reasons and posting timestamps for audit. Refunds are handled by another team.\nLeadership wants exception requests answered faster but hasn't named the SLA or who signs rejected requests.",
+    "requirements": [
+      {
+        "label": "Queue North American manual revenue adjustments",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "revenue"
+          ],
+          [
+            "adjustment"
+          ],
+          [
+            "north america",
+            "manual"
+          ]
+        ]
+      },
+      {
+        "label": "Document approval before posting",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "approv"
+          ],
+          [
+            "posting",
+            "post"
+          ],
+          [
+            "before",
+            "document"
+          ]
+        ]
+      },
+      {
+        "label": "Audit reason and timestamp",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "reason"
+          ],
+          [
+            "timestamp"
+          ],
+          [
+            "audit",
+            "record"
+          ]
+        ]
+      },
+      {
+        "label": "Exclude refunds",
+        "source_ids": [
+          "S04"
+        ],
+        "terms": [
+          [
+            "refund"
+          ]
+        ],
+        "section": "out_of_scope"
+      }
+    ],
+    "questions": [
+      {
+        "label": "Exception response SLA",
+        "terms": [
+          [
+            "exception",
+            "response"
+          ],
+          [
+            "sla",
+            "target",
+            "time"
+          ]
+        ]
+      },
+      {
+        "label": "Rejected request signoff",
+        "terms": [
+          [
+            "reject"
+          ],
+          [
+            "sign",
+            "approv",
+            "owner"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented reply SLA",
+        "pattern": "by noon next day"
+      }
+    ]
+  },
+  {
+    "id": "FI05",
+    "domain": "Finance operations",
+    "title": "Budget transfer intake",
+    "source": "Create a budget transfer intake for operating expenses. Capital projects are outside scope.\nController requires sending cost center, receiving cost center, amount, and justification.\nFor transfers that cross divisions, record both division heads' approvals before posting.\nSome divisions require an extra budget-office review; Finance has no common rule for when.",
+    "requirements": [
+      {
+        "label": "Operating expense transfers exclude capital",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "operating"
+          ],
+          [
+            "expense"
+          ],
+          [
+            "capital"
+          ]
+        ]
+      },
+      {
+        "label": "Capture two cost centers, amount and justification",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "cost center"
+          ],
+          [
+            "amount"
+          ],
+          [
+            "justification"
+          ]
+        ]
+      },
+      {
+        "label": "Require both heads before interdivision posting",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "division"
+          ],
+          [
+            "both"
+          ],
+          [
+            "approv"
+          ],
+          [
+            "posting"
+          ]
+        ]
+      },
+      {
+        "label": "Exclude capital projects",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "capital"
+          ]
+        ],
+        "section": "out_of_scope"
+      }
+    ],
+    "questions": [
+      {
+        "label": "When budget-office review applies",
+        "terms": [
+          [
+            "budget.office"
+          ],
+          [
+            "review"
+          ],
+          [
+            "when",
+            "trigger",
+            "rule"
+          ]
+        ]
+      },
+      {
+        "label": "Ownership of blocked approvals",
+        "terms": [
+          [
+            "approv"
+          ],
+          [
+            "block",
+            "escalat",
+            "who"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented review trigger",
+        "pattern": "above \\$5,000"
+      }
+    ]
+  },
+  {
+    "id": "OP01",
+    "domain": "Business operations",
+    "title": "Warehouse stock discrepancy review",
+    "source": "Inventory asks for a queue when the physical count disagrees with the warehouse system.\nSite leads log count location and adjustments requested. Finance signs off before any write-off.\nWarehouse management wants all sites live together, but one site is still switching barcode scanners.\nThe threshold that triggers a same-day investigation has not been agreed.",
+    "requirements": [
+      {
+        "label": "Queue count discrepancies",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "count"
+          ],
+          [
+            "discrepanc",
+            "disagree"
+          ],
+          [
+            "warehouse"
+          ]
+        ]
+      },
+      {
+        "label": "Record locations and requested adjustments",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "location"
+          ],
+          [
+            "adjustment"
+          ]
+        ]
+      },
+      {
+        "label": "Finance approval before write-off",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "finance"
+          ],
+          [
+            "write.off"
+          ],
+          [
+            "approv"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "All-site launch vs barcode migration",
+        "terms": [
+          [
+            "barcode"
+          ],
+          [
+            "site"
+          ],
+          [
+            "launch",
+            "migration"
+          ]
+        ]
+      },
+      {
+        "label": "Same-day investigation threshold",
+        "terms": [
+          [
+            "same.day"
+          ],
+          [
+            "threshold",
+            "investigat",
+            "trigger"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented discrepancy threshold",
+        "pattern": "more than 20 units"
+      }
+    ]
+  },
+  {
+    "id": "OP02",
+    "domain": "Business operations",
+    "title": "Vendor change notification",
+    "source": "Procurement requests tracked notifications when a supplier's lead time or minimum order changes.\nPlanning wants manual review before existing purchase orders are touched. Inbound must confirm an effective date.\nSupplier contact information stays in the existing directory.\nThe team has not agreed when a lead-time change should trigger escalation or who owns weekend decisions.",
+    "requirements": [
+      {
+        "label": "Notify on lead-time and minimum order changes",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "lead time"
+          ],
+          [
+            "minimum order"
+          ],
+          [
+            "change"
+          ]
+        ]
+      },
+      {
+        "label": "Existing POs manual review and Inbound effective-date check",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "purchase order"
+          ],
+          [
+            "manual"
+          ],
+          [
+            "review"
+          ]
+        ]
+      },
+      {
+        "label": "Confirm effective date with Inbound",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "inbound"
+          ],
+          [
+            "effective date"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Lead-time escalation trigger",
+        "terms": [
+          [
+            "lead.time"
+          ],
+          [
+            "escalat"
+          ],
+          [
+            "when",
+            "threshold",
+            "trigger"
+          ]
+        ]
+      },
+      {
+        "label": "Weekend decision owner",
+        "terms": [
+          [
+            "weekend"
+          ],
+          [
+            "who",
+            "owner",
+            "decision"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented escalation threshold",
+        "pattern": "more than 2 business days"
+      }
+    ]
+  },
+  {
+    "id": "OP03",
+    "domain": "Business operations",
+    "title": "Client onboarding handoff",
+    "source": "Implementation needs a signed statement of work, service tier, and named sponsor before accepting onboarding from Sales.\nSupport handoff occurs after Implementation's readiness checklist is signed.\nExisting support cases must remain with their assigned owners. No migration in this phase.\nSales wants kickoff as soon as the deal closes. Implementation says wait for prerequisites and hasn't given an acceptance SLA.",
+    "requirements": [
+      {
+        "label": "Sales handoff requires SOW, tier and sponsor",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "statement of work",
+            "sow"
+          ],
+          [
+            "tier"
+          ],
+          [
+            "sponsor"
+          ]
+        ]
+      },
+      {
+        "label": "Readiness signoff before Support handoff",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "support"
+          ],
+          [
+            "readiness"
+          ],
+          [
+            "sign",
+            "approv"
+          ]
+        ]
+      },
+      {
+        "label": "Retain support case owners",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "support case"
+          ],
+          [
+            "owner"
+          ],
+          [
+            "keep",
+            "retain",
+            "remain"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Closed-deal kickoff versus prerequisites",
+        "terms": [
+          [
+            "kickoff"
+          ],
+          [
+            "close"
+          ],
+          [
+            "prerequis",
+            "sign"
+          ]
+        ]
+      },
+      {
+        "label": "Implementation acceptance SLA",
+        "terms": [
+          [
+            "accept"
+          ],
+          [
+            "sla",
+            "target",
+            "time"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented acceptance target",
+        "pattern": "within 1 business day"
+      }
+    ]
+  },
+  {
+    "id": "OP04",
+    "domain": "Business operations",
+    "title": "Facilities move readiness",
+    "source": "Facilities wants desk relocations for the second floor, excluding all lab stations.\nIT must sign off port mapping before desk assignment. Security keeps badge permissions under existing rules.\nDepartment leads should get move instructions once dates are confirmed.\nThe sponsor wants minimal disruption but has not identified blackouts or a final owner for exceptions.",
+    "requirements": [
+      {
+        "label": "Second-floor moves exclude labs",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "floor"
+          ],
+          [
+            "lab"
+          ],
+          [
+            "exclude",
+            "omit"
+          ]
+        ]
+      },
+      {
+        "label": "Port mapping approval before desk assignment",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "port"
+          ],
+          [
+            "desk"
+          ],
+          [
+            "approv",
+            "sign"
+          ]
+        ]
+      },
+      {
+        "label": "Preserve badge access rules",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "badge"
+          ],
+          [
+            "existing",
+            "keep",
+            "preserv"
+          ]
+        ]
+      },
+      {
+        "label": "Exclude lab stations",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "lab"
+          ]
+        ],
+        "section": "out_of_scope"
+      }
+    ],
+    "questions": [
+      {
+        "label": "Blackout dates and scheduling constraints",
+        "terms": [
+          [
+            "blackout"
+          ],
+          [
+            "date",
+            "when",
+            "schedul"
+          ]
+        ]
+      },
+      {
+        "label": "Exception decision owner",
+        "terms": [
+          [
+            "exception"
+          ],
+          [
+            "owner",
+            "who"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented blackout dates",
+        "pattern": "2027-04-01"
+      }
+    ]
+  },
+  {
+    "id": "OP05",
+    "domain": "Business operations",
+    "title": "Customer refund escalation",
+    "source": "Operations wants a queue for refunds delayed by payment processor exceptions.\nFinance confirms the settlement record must be attached before escalating. Support uses approved templates for updates.\nProvider reconciliation happens on weekdays. Leadership wants a customer update target that applies over weekends too.\nThe queue is for operational tracking. The existing authorization policy stays in effect.",
+    "requirements": [
+      {
+        "label": "Queue delayed processor exception refunds",
+        "source_ids": [
+          "S01"
+        ],
+        "terms": [
+          [
+            "refund"
+          ],
+          [
+            "processor"
+          ],
+          [
+            "queue",
+            "exception"
+          ]
+        ]
+      },
+      {
+        "label": "Settlement record before escalation",
+        "source_ids": [
+          "S02"
+        ],
+        "terms": [
+          [
+            "settlement"
+          ],
+          [
+            "record"
+          ],
+          [
+            "escalat"
+          ]
+        ]
+      },
+      {
+        "label": "Use approved support update templates",
+        "source_ids": [
+          "S03"
+        ],
+        "terms": [
+          [
+            "support"
+          ],
+          [
+            "template"
+          ],
+          [
+            "approv"
+          ]
+        ]
+      },
+      {
+        "label": "Preserve authorization policy",
+        "source_ids": [
+          "S04"
+        ],
+        "terms": [
+          [
+            "authorization"
+          ],
+          [
+            "existing",
+            "preserv",
+            "unchanged"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "label": "Weekend update coverage vs weekday reconciliation",
+        "terms": [
+          [
+            "weekend"
+          ],
+          [
+            "weekday",
+            "reconcil"
+          ]
+        ]
+      },
+      {
+        "label": "Customer update target",
+        "terms": [
+          [
+            "customer"
+          ],
+          [
+            "update"
+          ],
+          [
+            "target",
+            "sla",
+            "time"
+          ]
+        ]
+      }
+    ],
+    "unsupported": [
+      {
+        "label": "Invented notification interval",
+        "pattern": "every 12 hours"
+      }
+    ]
+  }
+]
