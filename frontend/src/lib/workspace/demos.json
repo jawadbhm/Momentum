@@ -1,0 +1,1338 @@
+[
+  {
+    "id": "sales-ops",
+    "area": "Sales Ops",
+    "name": "CRM handoff breakdown",
+    "note": "Fix lead routing without losing ownership.",
+    "source": "VP Sales: Unassigned inbound enterprise leads are bouncing between SDRs and Account Executives. Fix that in the CRM.\nRevOps: Every handoff must capture region, lead source, and the assigned account owner before it can leave the SDR queue.\nCustomer Success: Closed-won accounts and existing customer renewals stay in their current queues.\nCRM Admin: I need the signed territory-to-owner roster from RevOps before setting the routing rules. I can export the current routing rules for rollback.\nSales wants same-day acceptance. Account Executives ask for the next business day. No acceptance SLA is approved.\nPilot the new routing with Northeast SDRs first. We still need a launch decision-maker.",
+    "result": {
+      "mode": "sample",
+      "delivery": {
+        "intake": {
+          "facts": [
+            {
+              "statement": "The request covers unassigned inbound enterprise leads.",
+              "source_id": "S01",
+              "quote": "VP Sales: Unassigned inbound enterprise leads are bouncing between SDRs and Account Executives. Fix that in the CRM."
+            },
+            {
+              "statement": "CRM configuration depends on a signed roster.",
+              "source_id": "S04",
+              "quote": "CRM Admin: I need the signed territory-to-owner roster from RevOps before setting the routing rules. I can export the current routing rules for rollback."
+            },
+            {
+              "statement": "Sales and Account Executives want different SLA targets.",
+              "source_id": "S05",
+              "quote": "Sales wants same-day acceptance. Account Executives ask for the next business day. No acceptance SLA is approved."
+            }
+          ],
+          "decisions": [
+            {
+              "id": "D-01",
+              "category": "SLA",
+              "issue": "Sales and Account Executives disagree on lead acceptance timing.",
+              "question": "Which acceptance window applies to Northeast pilot handoffs, and who owns escalations?",
+              "decision_owner": "VP Sales",
+              "source_ids": [
+                "S05"
+              ]
+            },
+            {
+              "id": "D-02",
+              "category": "approval",
+              "issue": "The pilot launch decision-maker is open.",
+              "question": "Who approves go-live after CRM rollback and routing tests pass?",
+              "decision_owner": null,
+              "source_ids": [
+                "S04",
+                "S06"
+              ]
+            }
+          ]
+        },
+        "final": {
+          "title": "Enterprise lead handoff",
+          "objective": "Route unassigned enterprise inbound leads to the correct accountable team with a traceable handoff.",
+          "in_scope": [
+            "Northeast SDR pilot",
+            "Inbound lead intake, owner validation, routing and rollback"
+          ],
+          "out_of_scope": [
+            "Closed-won account routing",
+            "Existing customer renewals"
+          ],
+          "requirements": [
+            {
+              "id": "REQ-01",
+              "statement": "Require region, lead source and account owner before a lead exits the SDR queue.",
+              "acceptance": "A test lead missing any field stays in the SDR queue and shows which field is missing.",
+              "status": "confirmed",
+              "source_ids": [
+                "S02"
+              ],
+              "decision_ids": []
+            },
+            {
+              "id": "REQ-02",
+              "statement": "Apply the approved territory-to-owner roster before changing Northeast pilot routing.",
+              "acceptance": "Pilot enterprise leads reach the roster owner, and admins can restore the prior routing rules.",
+              "status": "confirmed",
+              "source_ids": [
+                "S04",
+                "S06"
+              ],
+              "decision_ids": []
+            },
+            {
+              "id": "REQ-03",
+              "statement": "Confirm a lead acceptance SLA and escalation owner for the pilot.",
+              "acceptance": "Record the approved response window and escalation path in the handoff policy.",
+              "status": "blocked",
+              "source_ids": [
+                "S05"
+              ],
+              "decision_ids": [
+                "D-01"
+              ]
+            }
+          ],
+          "raci": [
+            {
+              "requirement_id": "REQ-01",
+              "responsible": "RevOps",
+              "accountable": null,
+              "consulted": [
+                "CRM Admin",
+                "SDRs"
+              ],
+              "informed": []
+            },
+            {
+              "requirement_id": "REQ-02",
+              "responsible": "CRM Admin",
+              "accountable": null,
+              "consulted": [
+                "RevOps"
+              ],
+              "informed": [
+                "SDRs"
+              ]
+            },
+            {
+              "requirement_id": "REQ-03",
+              "responsible": null,
+              "accountable": null,
+              "consulted": [
+                "VP Sales",
+                "Account Executives"
+              ],
+              "informed": []
+            }
+          ],
+          "milestones": [
+            {
+              "id": "M-01",
+              "name": "Validate intake fields and owner roster",
+              "timing": null,
+              "exit_criteria": "RevOps supplies a signed roster and required field tests pass.",
+              "requirement_ids": [
+                "REQ-01",
+                "REQ-02"
+              ],
+              "depends_on": [],
+              "decision_ids": []
+            },
+            {
+              "id": "M-02",
+              "name": "Configure and test pilot routing",
+              "timing": null,
+              "exit_criteria": "Northeast lead handoffs and rollback export are verified.",
+              "requirement_ids": [
+                "REQ-02"
+              ],
+              "depends_on": [
+                "M-01"
+              ],
+              "decision_ids": []
+            },
+            {
+              "id": "M-03",
+              "name": "Authorize pilot launch",
+              "timing": null,
+              "exit_criteria": "Launch owner and approved SLA are recorded.",
+              "requirement_ids": [
+                "REQ-02",
+                "REQ-03"
+              ],
+              "depends_on": [
+                "M-02"
+              ],
+              "decision_ids": [
+                "D-01",
+                "D-02"
+              ]
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "DEP-01",
+              "prerequisite": "Export of current routing rules",
+              "receiving_team": "CRM Admin",
+              "effect": "Rollback stays available during the pilot.",
+              "requirement_ids": [
+                "REQ-02"
+              ],
+              "source_ids": [
+                "S04"
+              ]
+            },
+            {
+              "id": "DEP-02",
+              "prerequisite": "Signed territory-to-owner roster from RevOps",
+              "receiving_team": "CRM Admin",
+              "effect": "Configuration waits until CRM Admin receives the roster.",
+              "requirement_ids": [
+                "REQ-02"
+              ],
+              "source_ids": [
+                "S04"
+              ]
+            }
+          ],
+          "service_levels": [
+            {
+              "requirement_id": "REQ-03",
+              "measure": "Lead acceptance time from SDR handoff",
+              "target": null,
+              "source_ids": [
+                "S05"
+              ]
+            }
+          ],
+          "risks": [
+            {
+              "condition": "Pilot starts with competing service expectations.",
+              "effect": "Sales and Account Executives may escalate the same lead differently.",
+              "mitigation": "Document the agreed window and escalation owner before launch.",
+              "decision_ids": [
+                "D-01",
+                "D-02"
+              ]
+            }
+          ]
+        }
+      },
+      "excerpts": {
+        "S01": {
+          "origin": "request",
+          "text": "VP Sales: Unassigned inbound enterprise leads are bouncing between SDRs and Account Executives. Fix that in the CRM."
+        },
+        "S02": {
+          "origin": "request",
+          "text": "RevOps: Every handoff must capture region, lead source, and the assigned account owner before it can leave the SDR queue."
+        },
+        "S03": {
+          "origin": "request",
+          "text": "Customer Success: Closed-won accounts and existing customer renewals stay in their current queues."
+        },
+        "S04": {
+          "origin": "request",
+          "text": "CRM Admin: I need the signed territory-to-owner roster from RevOps before setting the routing rules. I can export the current routing rules for rollback."
+        },
+        "S05": {
+          "origin": "request",
+          "text": "Sales wants same-day acceptance. Account Executives ask for the next business day. No acceptance SLA is approved."
+        },
+        "S06": {
+          "origin": "request",
+          "text": "Pilot the new routing with Northeast SDRs first. We still need a launch decision-maker."
+        }
+      },
+      "draft": {
+        "title": "Enterprise lead handoff",
+        "objective": "Route unassigned enterprise inbound leads to the correct accountable team with a traceable handoff.",
+        "in_scope": [
+          "Northeast SDR pilot",
+          "Inbound lead intake, owner validation, routing and rollback"
+        ],
+        "out_of_scope": [
+          "Closed-won account routing",
+          "Existing customer renewals"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-01",
+            "statement": "Require region, lead source and account owner before a lead exits the SDR queue.",
+            "acceptance": "A test lead missing any field stays in the SDR queue and shows which field is missing.",
+            "status": "confirmed",
+            "source_ids": [
+              "S02"
+            ],
+            "decision_ids": []
+          },
+          {
+            "id": "REQ-02",
+            "statement": "Apply the approved territory-to-owner roster before changing Northeast pilot routing.",
+            "acceptance": "Pilot enterprise leads reach the roster owner, and admins can restore the prior routing rules.",
+            "status": "confirmed",
+            "source_ids": [
+              "S04",
+              "S06"
+            ],
+            "decision_ids": []
+          },
+          {
+            "id": "REQ-03",
+            "statement": "Confirm a lead acceptance SLA and escalation owner for the pilot.",
+            "acceptance": "Record the approved response window and escalation path in the handoff policy.",
+            "status": "blocked",
+            "source_ids": [
+              "S05"
+            ],
+            "decision_ids": [
+              "D-01"
+            ]
+          }
+        ],
+        "raci": [
+          {
+            "requirement_id": "REQ-01",
+            "responsible": "RevOps",
+            "accountable": null,
+            "consulted": [
+              "CRM Admin",
+              "SDRs"
+            ],
+            "informed": []
+          },
+          {
+            "requirement_id": "REQ-02",
+            "responsible": "CRM Admin",
+            "accountable": null,
+            "consulted": [
+              "RevOps"
+            ],
+            "informed": [
+              "SDRs"
+            ]
+          },
+          {
+            "requirement_id": "REQ-03",
+            "responsible": null,
+            "accountable": null,
+            "consulted": [
+              "VP Sales",
+              "Account Executives"
+            ],
+            "informed": []
+          }
+        ],
+        "milestones": [
+          {
+            "id": "M-01",
+            "name": "Validate intake fields and owner roster",
+            "exit_criteria": "RevOps supplies a signed roster and required field tests pass.",
+            "timing": null,
+            "requirement_ids": [
+              "REQ-01",
+              "REQ-02"
+            ],
+            "depends_on": [],
+            "decision_ids": []
+          },
+          {
+            "id": "M-02",
+            "name": "Configure and test pilot routing",
+            "exit_criteria": "Northeast lead handoffs and rollback export are verified.",
+            "timing": null,
+            "requirement_ids": [
+              "REQ-02"
+            ],
+            "depends_on": [
+              "M-01"
+            ],
+            "decision_ids": []
+          },
+          {
+            "id": "M-03",
+            "name": "Authorize pilot launch",
+            "exit_criteria": "Launch owner and approved SLA are recorded.",
+            "timing": null,
+            "requirement_ids": [
+              "REQ-02",
+              "REQ-03"
+            ],
+            "depends_on": [
+              "M-02"
+            ],
+            "decision_ids": [
+              "D-01",
+              "D-02"
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "DEP-01",
+            "prerequisite": "Export of current routing rules",
+            "receiving_team": "CRM Admin",
+            "effect": "Rollback stays available during the pilot.",
+            "requirement_ids": [
+              "REQ-02"
+            ],
+            "source_ids": [
+              "S04"
+            ]
+          }
+        ],
+        "service_levels": [
+          {
+            "requirement_id": "REQ-03",
+            "measure": "Lead acceptance time from SDR handoff",
+            "target": "Within four business hours",
+            "source_ids": [
+              "S05"
+            ]
+          }
+        ],
+        "risks": [
+          {
+            "condition": "Pilot starts with competing service expectations.",
+            "effect": "Sales and Account Executives may escalate the same lead differently.",
+            "mitigation": "Document the agreed window and escalation owner before launch.",
+            "decision_ids": [
+              "D-01",
+              "D-02"
+            ]
+          }
+        ]
+      },
+      "findings": [
+        {
+          "section": "dependencies",
+          "severity": "major",
+          "defect": "The draft missed the signed roster needed by CRM Admin before configuring the pilot.",
+          "before": null,
+          "after": "Signed territory-to-owner roster from RevOps → CRM Admin"
+        },
+        {
+          "section": "service_levels",
+          "severity": "blocker",
+          "defect": "The draft published a four-hour SLA while the source contained two unapproved options.",
+          "before": "Within four business hours",
+          "after": "Target pending VP Sales decision (D-01)"
+        }
+      ],
+      "qa": {
+        "passed": 5,
+        "total": 5,
+        "status": "decisions_pending",
+        "checks": [
+          {
+            "name": "Evidence links and exact intake quotes",
+            "passed": true
+          },
+          {
+            "name": "Unique IDs and valid cross-references",
+            "passed": true
+          },
+          {
+            "name": "One RACI row per requirement",
+            "passed": true
+          },
+          {
+            "name": "Valid milestone dependencies and decision links",
+            "passed": true
+          },
+          {
+            "name": "Blocked requirements linked and stated SLAs cited",
+            "passed": true
+          }
+        ]
+      },
+      "telemetry": null
+    }
+  },
+  {
+    "id": "post-merger",
+    "area": "People Ops",
+    "name": "Post-merger HR policy alignment",
+    "note": "Consolidate intake while preserving payroll constraints.",
+    "source": "Integration note: Consolidate U.S. leave request intake for both employers. Keep international leave processes outside phase one.\nPayroll: Do not change accrual formulas or balances. We need a reconciliation of both legacy systems.\nEmployment Counsel: HR Operations can draft the policy mapping. My team must approve that mapping before HRIS changes any approval route.\nHRIS: We can configure the common form after mapping approval. Supervisors need the FAQ before launch.\nThe sponsor asked for a go-live near payroll close, but the blackout dates and launch signoff owner are open.",
+    "result": {
+      "mode": "sample",
+      "delivery": {
+        "intake": {
+          "facts": [
+            {
+              "statement": "Phase one covers U.S. intake.",
+              "source_id": "S01",
+              "quote": "Integration note: Consolidate U.S. leave request intake for both employers. Keep international leave processes outside phase one."
+            },
+            {
+              "statement": "Payroll accrual rules and balances are protected.",
+              "source_id": "S02",
+              "quote": "Payroll: Do not change accrual formulas or balances. We need a reconciliation of both legacy systems."
+            },
+            {
+              "statement": "Employment Counsel approves the policy mapping.",
+              "source_id": "S03",
+              "quote": "Employment Counsel: HR Operations can draft the policy mapping. My team must approve that mapping before HRIS changes any approval route."
+            }
+          ],
+          "decisions": [
+            {
+              "id": "D-01",
+              "category": "timing",
+              "issue": "Payroll blackout dates and launch timing are open.",
+              "question": "Which payroll blackout windows constrain the U.S. rollout?",
+              "decision_owner": "Payroll",
+              "source_ids": [
+                "S05"
+              ]
+            },
+            {
+              "id": "D-02",
+              "category": "approval",
+              "issue": "The final go-live owner is open.",
+              "question": "Who accepts payroll reconciliation and approves go-live after counsel clearance?",
+              "decision_owner": null,
+              "source_ids": [
+                "S02",
+                "S03",
+                "S05"
+              ]
+            }
+          ]
+        },
+        "final": {
+          "title": "U.S. leave intake alignment",
+          "objective": "Standardize U.S. leave intake across the merged employers while preserving accrual rules and balances.",
+          "in_scope": [
+            "Common U.S. intake form",
+            "Policy mapping and approval routing",
+            "Payroll reconciliation and supervisor FAQ"
+          ],
+          "out_of_scope": [
+            "International leave processes",
+            "Changes to accrual formulas or balances"
+          ],
+          "requirements": [
+            {
+              "id": "REQ-01",
+              "statement": "Reconcile accrual formulas and balances from both employers before rollout.",
+              "acceptance": "Payroll confirms the reconciliation preserves formulas and balances from both systems.",
+              "status": "confirmed",
+              "source_ids": [
+                "S02"
+              ],
+              "decision_ids": []
+            },
+            {
+              "id": "REQ-02",
+              "statement": "Require counsel approval of the mapping before HRIS changes any route.",
+              "acceptance": "The HRIS change record includes the approved mapping before configuration.",
+              "status": "confirmed",
+              "source_ids": [
+                "S03",
+                "S04"
+              ],
+              "decision_ids": []
+            },
+            {
+              "id": "REQ-03",
+              "statement": "Provide the common intake form and supervisor FAQ for the U.S. rollout.",
+              "acceptance": "A U.S. test request routes correctly and supervisors receive the FAQ before launch.",
+              "status": "confirmed",
+              "source_ids": [
+                "S01",
+                "S04"
+              ],
+              "decision_ids": []
+            }
+          ],
+          "raci": [
+            {
+              "requirement_id": "REQ-01",
+              "responsible": "Payroll",
+              "accountable": null,
+              "consulted": [],
+              "informed": []
+            },
+            {
+              "requirement_id": "REQ-02",
+              "responsible": "HR Operations",
+              "accountable": "Employment Counsel",
+              "consulted": [
+                "HRIS"
+              ],
+              "informed": []
+            },
+            {
+              "requirement_id": "REQ-03",
+              "responsible": "HRIS",
+              "accountable": null,
+              "consulted": [
+                "HR Operations"
+              ],
+              "informed": [
+                "Supervisors"
+              ]
+            }
+          ],
+          "milestones": [
+            {
+              "id": "M-01",
+              "name": "Complete payroll reconciliation",
+              "timing": null,
+              "exit_criteria": "Both legacy balances and formulas reconcile.",
+              "requirement_ids": [
+                "REQ-01"
+              ],
+              "depends_on": [],
+              "decision_ids": []
+            },
+            {
+              "id": "M-02",
+              "name": "Approve policy mapping",
+              "timing": null,
+              "exit_criteria": "Employment Counsel has signed the mapping.",
+              "requirement_ids": [
+                "REQ-02"
+              ],
+              "depends_on": [],
+              "decision_ids": []
+            },
+            {
+              "id": "M-03",
+              "name": "Test intake and launch readiness",
+              "timing": null,
+              "exit_criteria": "The form routes correctly, supervisors have the FAQ, and rollout timing and signoff are confirmed.",
+              "requirement_ids": [
+                "REQ-01",
+                "REQ-02",
+                "REQ-03"
+              ],
+              "depends_on": [
+                "M-01",
+                "M-02"
+              ],
+              "decision_ids": [
+                "D-01",
+                "D-02"
+              ]
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "DEP-01",
+              "prerequisite": "Policy mapping signed by Employment Counsel",
+              "receiving_team": "HRIS",
+              "effect": "Approval routing is blocked until counsel signs.",
+              "requirement_ids": [
+                "REQ-02",
+                "REQ-03"
+              ],
+              "source_ids": [
+                "S03",
+                "S04"
+              ]
+            }
+          ],
+          "service_levels": [],
+          "risks": [
+            {
+              "condition": "Cutover overlaps an unconfirmed payroll blackout.",
+              "effect": "Payroll reconciliation and launch might conflict.",
+              "mitigation": "Confirm blackout dates with Payroll before booking the rollout.",
+              "decision_ids": [
+                "D-01"
+              ]
+            }
+          ]
+        }
+      },
+      "excerpts": {
+        "S01": {
+          "origin": "request",
+          "text": "Integration note: Consolidate U.S. leave request intake for both employers. Keep international leave processes outside phase one."
+        },
+        "S02": {
+          "origin": "request",
+          "text": "Payroll: Do not change accrual formulas or balances. We need a reconciliation of both legacy systems."
+        },
+        "S03": {
+          "origin": "request",
+          "text": "Employment Counsel: HR Operations can draft the policy mapping. My team must approve that mapping before HRIS changes any approval route."
+        },
+        "S04": {
+          "origin": "request",
+          "text": "HRIS: We can configure the common form after mapping approval. Supervisors need the FAQ before launch."
+        },
+        "S05": {
+          "origin": "request",
+          "text": "The sponsor asked for a go-live near payroll close, but the blackout dates and launch signoff owner are open."
+        }
+      },
+      "draft": {
+        "title": "U.S. leave intake alignment",
+        "objective": "Standardize U.S. leave intake across the merged employers while preserving accrual rules and balances.",
+        "in_scope": [
+          "Common U.S. intake form",
+          "Policy mapping and approval routing",
+          "Payroll reconciliation and supervisor FAQ"
+        ],
+        "out_of_scope": [
+          "International leave processes",
+          "Changes to accrual formulas or balances"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-01",
+            "statement": "Reconcile accrual formulas and balances from both employers before rollout.",
+            "acceptance": "Payroll confirms the reconciliation preserves formulas and balances from both systems.",
+            "status": "confirmed",
+            "source_ids": [
+              "S02"
+            ],
+            "decision_ids": []
+          },
+          {
+            "id": "REQ-02",
+            "statement": "Require counsel approval of the mapping before HRIS changes any route.",
+            "acceptance": "The HRIS change record includes the approved mapping before configuration.",
+            "status": "confirmed",
+            "source_ids": [
+              "S03",
+              "S04"
+            ],
+            "decision_ids": []
+          },
+          {
+            "id": "REQ-03",
+            "statement": "Provide the common intake form and supervisor FAQ for the U.S. rollout.",
+            "acceptance": "A U.S. test request routes correctly and supervisors receive the FAQ before launch.",
+            "status": "confirmed",
+            "source_ids": [
+              "S01",
+              "S04"
+            ],
+            "decision_ids": []
+          }
+        ],
+        "raci": [
+          {
+            "requirement_id": "REQ-01",
+            "responsible": "Payroll",
+            "accountable": null,
+            "consulted": [],
+            "informed": []
+          },
+          {
+            "requirement_id": "REQ-02",
+            "responsible": "HR Operations",
+            "accountable": "HR Operations",
+            "consulted": [
+              "HRIS"
+            ],
+            "informed": []
+          },
+          {
+            "requirement_id": "REQ-03",
+            "responsible": "HRIS",
+            "accountable": null,
+            "consulted": [
+              "HR Operations"
+            ],
+            "informed": [
+              "Supervisors"
+            ]
+          }
+        ],
+        "milestones": [
+          {
+            "id": "M-01",
+            "name": "Complete payroll reconciliation",
+            "exit_criteria": "Both legacy balances and formulas reconcile.",
+            "timing": null,
+            "requirement_ids": [
+              "REQ-01"
+            ],
+            "depends_on": [],
+            "decision_ids": []
+          },
+          {
+            "id": "M-02",
+            "name": "Approve policy mapping",
+            "exit_criteria": "Policy mapping drafted.",
+            "timing": null,
+            "requirement_ids": [
+              "REQ-02"
+            ],
+            "depends_on": [],
+            "decision_ids": []
+          },
+          {
+            "id": "M-03",
+            "name": "Test intake and launch readiness",
+            "exit_criteria": "The form routes correctly, supervisors have the FAQ, and rollout timing and signoff are confirmed.",
+            "timing": null,
+            "requirement_ids": [
+              "REQ-01",
+              "REQ-02",
+              "REQ-03"
+            ],
+            "depends_on": [
+              "M-01",
+              "M-02"
+            ],
+            "decision_ids": [
+              "D-01",
+              "D-02"
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "DEP-01",
+            "prerequisite": "Policy mapping signed by Employment Counsel",
+            "receiving_team": "HRIS",
+            "effect": "Approval routing is blocked until counsel signs.",
+            "requirement_ids": [
+              "REQ-02",
+              "REQ-03"
+            ],
+            "source_ids": [
+              "S03",
+              "S04"
+            ]
+          }
+        ],
+        "service_levels": [],
+        "risks": [
+          {
+            "condition": "Cutover overlaps an unconfirmed payroll blackout.",
+            "effect": "Payroll reconciliation and launch might conflict.",
+            "mitigation": "Confirm blackout dates with Payroll before booking the rollout.",
+            "decision_ids": [
+              "D-01"
+            ]
+          }
+        ]
+      },
+      "findings": [
+        {
+          "section": "raci",
+          "severity": "major",
+          "defect": "Draft accountability was assigned to HR Operations, which prepares the mapping.",
+          "before": "Accountable: HR Operations",
+          "after": "Accountable: Employment Counsel"
+        },
+        {
+          "section": "milestones",
+          "severity": "blocker",
+          "defect": "A drafted mapping does not satisfy the handoff to HRIS.",
+          "before": "Policy mapping drafted.",
+          "after": "Employment Counsel has signed the mapping."
+        }
+      ],
+      "qa": {
+        "passed": 5,
+        "total": 5,
+        "status": "decisions_pending",
+        "checks": [
+          {
+            "name": "Evidence links and exact intake quotes",
+            "passed": true
+          },
+          {
+            "name": "Unique IDs and valid cross-references",
+            "passed": true
+          },
+          {
+            "name": "One RACI row per requirement",
+            "passed": true
+          },
+          {
+            "name": "Valid milestone dependencies and decision links",
+            "passed": true
+          },
+          {
+            "name": "Blocked requirements linked and stated SLAs cited",
+            "passed": true
+          }
+        ]
+      },
+      "telemetry": null
+    }
+  },
+  {
+    "id": "launch-readiness",
+    "area": "Program Management",
+    "name": "Cross-functional launch readiness",
+    "note": "Set a release gate for Support, Product and Finance.",
+    "source": "Launch sync: Release the self-serve billing dashboard to the existing domestic pilot cohort first. International launch is out.\nProduct: Freeze UI labels before Enablement records the support walkthrough. Give agents a fallback path for failed payments.\nFinance: Reconcile pilot invoices to ledger totals before expanding the rollout.\nEngineering: Capture payment failure signals and prepare the feature-flag rollback before rollout. Keep existing payment flows available.\nSupport and Engineering disagree on the failure threshold to trigger a rollback. The sponsor hasn't named the go/no-go owner.",
+    "result": {
+      "mode": "sample",
+      "delivery": {
+        "intake": {
+          "facts": [
+            {
+              "statement": "The release starts with the domestic pilot cohort.",
+              "source_id": "S01",
+              "quote": "Launch sync: Release the self-serve billing dashboard to the existing domestic pilot cohort first. International launch is out."
+            },
+            {
+              "statement": "Finance reconciliation is an expansion gate.",
+              "source_id": "S03",
+              "quote": "Finance: Reconcile pilot invoices to ledger totals before expanding the rollout."
+            },
+            {
+              "statement": "The rollback threshold and release owner are unresolved.",
+              "source_id": "S05",
+              "quote": "Support and Engineering disagree on the failure threshold to trigger a rollback. The sponsor hasn't named the go/no-go owner."
+            }
+          ],
+          "decisions": [
+            {
+              "id": "D-01",
+              "category": "conflict",
+              "issue": "Support and Engineering did not settle the rollback threshold.",
+              "question": "What observed failure rate and window trigger feature-flag rollback?",
+              "decision_owner": null,
+              "source_ids": [
+                "S04",
+                "S05"
+              ]
+            },
+            {
+              "id": "D-02",
+              "category": "approval",
+              "issue": "The go/no-go owner is open.",
+              "question": "Who makes the expansion decision after Finance and Support sign off on readiness?",
+              "decision_owner": null,
+              "source_ids": [
+                "S03",
+                "S05"
+              ]
+            }
+          ]
+        },
+        "final": {
+          "title": "Billing dashboard launch readiness",
+          "objective": "Release a controlled billing pilot with documented Support readiness, reconciliation and rollback gates.",
+          "in_scope": [
+            "Existing domestic billing pilot cohort",
+            "Support enablement, payment signals and rollback readiness"
+          ],
+          "out_of_scope": [
+            "International release",
+            "Retiring existing payment flows"
+          ],
+          "requirements": [
+            {
+              "id": "REQ-01",
+              "statement": "Freeze labels before recording the support walkthrough, and give agents a failed-payment fallback.",
+              "acceptance": "The walkthrough matches approved UI labels and describes the fallback agents can execute.",
+              "status": "confirmed",
+              "source_ids": [
+                "S02"
+              ],
+              "decision_ids": []
+            },
+            {
+              "id": "REQ-02",
+              "statement": "Reconcile pilot invoices to ledger totals before expanding.",
+              "acceptance": "The expansion decision cites Finance's documented invoice-to-ledger reconciliation.",
+              "status": "confirmed",
+              "source_ids": [
+                "S03"
+              ],
+              "decision_ids": []
+            },
+            {
+              "id": "REQ-03",
+              "statement": "Prepare a rollback flag and record payment failure signals before pilot rollout.",
+              "acceptance": "Engineering tests the flag and confirms that existing payment flows remain available.",
+              "status": "confirmed",
+              "source_ids": [
+                "S04"
+              ],
+              "decision_ids": []
+            },
+            {
+              "id": "REQ-04",
+              "statement": "Agree on a failure threshold and the go/no-go owner before expansion.",
+              "acceptance": "The release record links the approved trigger and decision owner.",
+              "status": "blocked",
+              "source_ids": [
+                "S04",
+                "S05"
+              ],
+              "decision_ids": [
+                "D-01",
+                "D-02"
+              ]
+            }
+          ],
+          "raci": [
+            {
+              "requirement_id": "REQ-01",
+              "responsible": "Enablement",
+              "accountable": null,
+              "consulted": [
+                "Product",
+                "Support"
+              ],
+              "informed": []
+            },
+            {
+              "requirement_id": "REQ-02",
+              "responsible": "Finance",
+              "accountable": null,
+              "consulted": [],
+              "informed": []
+            },
+            {
+              "requirement_id": "REQ-03",
+              "responsible": "Engineering",
+              "accountable": null,
+              "consulted": [
+                "Support"
+              ],
+              "informed": []
+            },
+            {
+              "requirement_id": "REQ-04",
+              "responsible": null,
+              "accountable": null,
+              "consulted": [
+                "Engineering",
+                "Support"
+              ],
+              "informed": []
+            }
+          ],
+          "milestones": [
+            {
+              "id": "M-01",
+              "name": "Validate support enablement",
+              "timing": null,
+              "exit_criteria": "Label freeze, walkthrough and fallback are recorded.",
+              "requirement_ids": [
+                "REQ-01"
+              ],
+              "depends_on": [],
+              "decision_ids": []
+            },
+            {
+              "id": "M-02",
+              "name": "Validate pilot and reconcile invoices",
+              "timing": null,
+              "exit_criteria": "Rollback and payment monitoring are testable and Finance reconciles invoices.",
+              "requirement_ids": [
+                "REQ-02",
+                "REQ-03"
+              ],
+              "depends_on": [
+                "M-01"
+              ],
+              "decision_ids": []
+            },
+            {
+              "id": "M-03",
+              "name": "Decide expansion",
+              "timing": null,
+              "exit_criteria": "Finance reconciliation, rollback policy and authorized go/no-go are recorded.",
+              "requirement_ids": [
+                "REQ-02",
+                "REQ-03",
+                "REQ-04"
+              ],
+              "depends_on": [
+                "M-02"
+              ],
+              "decision_ids": [
+                "D-01",
+                "D-02"
+              ]
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "DEP-01",
+              "prerequisite": "Product UI-label freeze",
+              "receiving_team": "Enablement",
+              "effect": "Walkthrough recording waits for stable labels.",
+              "requirement_ids": [
+                "REQ-01"
+              ],
+              "source_ids": [
+                "S02"
+              ]
+            },
+            {
+              "id": "DEP-02",
+              "prerequisite": "Finance reconciliation of pilot invoices",
+              "receiving_team": null,
+              "effect": "Expansion waits for reconciliation signoff.",
+              "requirement_ids": [
+                "REQ-02"
+              ],
+              "source_ids": [
+                "S03"
+              ]
+            }
+          ],
+          "service_levels": [],
+          "risks": [
+            {
+              "condition": "The pilot expands after a spike without an agreed rollback threshold.",
+              "effect": "The team may continue a degraded payment experience.",
+              "mitigation": "Approve the failure trigger and release owner before expansion.",
+              "decision_ids": [
+                "D-01",
+                "D-02"
+              ]
+            }
+          ]
+        }
+      },
+      "excerpts": {
+        "S01": {
+          "origin": "request",
+          "text": "Launch sync: Release the self-serve billing dashboard to the existing domestic pilot cohort first. International launch is out."
+        },
+        "S02": {
+          "origin": "request",
+          "text": "Product: Freeze UI labels before Enablement records the support walkthrough. Give agents a fallback path for failed payments."
+        },
+        "S03": {
+          "origin": "request",
+          "text": "Finance: Reconcile pilot invoices to ledger totals before expanding the rollout."
+        },
+        "S04": {
+          "origin": "request",
+          "text": "Engineering: Capture payment failure signals and prepare the feature-flag rollback before rollout. Keep existing payment flows available."
+        },
+        "S05": {
+          "origin": "request",
+          "text": "Support and Engineering disagree on the failure threshold to trigger a rollback. The sponsor hasn't named the go/no-go owner."
+        }
+      },
+      "draft": {
+        "title": "Billing dashboard launch readiness",
+        "objective": "Release a controlled billing pilot with documented Support readiness, reconciliation and rollback gates.",
+        "in_scope": [
+          "Existing domestic billing pilot cohort",
+          "Support enablement, payment signals and rollback readiness"
+        ],
+        "out_of_scope": [
+          "International release",
+          "Retiring existing payment flows"
+        ],
+        "requirements": [
+          {
+            "id": "REQ-01",
+            "statement": "Freeze labels before recording the support walkthrough, and give agents a failed-payment fallback.",
+            "acceptance": "The walkthrough matches approved UI labels and describes the fallback agents can execute.",
+            "status": "confirmed",
+            "source_ids": [
+              "S02"
+            ],
+            "decision_ids": []
+          },
+          {
+            "id": "REQ-02",
+            "statement": "Reconcile pilot invoices to ledger totals before expanding.",
+            "acceptance": "The expansion decision cites Finance's documented invoice-to-ledger reconciliation.",
+            "status": "confirmed",
+            "source_ids": [
+              "S03"
+            ],
+            "decision_ids": []
+          },
+          {
+            "id": "REQ-03",
+            "statement": "Prepare a rollback flag and record payment failure signals before pilot rollout.",
+            "acceptance": "Engineering tests the flag and confirms that existing payment flows remain available.",
+            "status": "confirmed",
+            "source_ids": [
+              "S04"
+            ],
+            "decision_ids": []
+          },
+          {
+            "id": "REQ-04",
+            "statement": "Agree on a failure threshold and the go/no-go owner before expansion.",
+            "acceptance": "The release record links the approved trigger and decision owner.",
+            "status": "blocked",
+            "source_ids": [
+              "S04",
+              "S05"
+            ],
+            "decision_ids": [
+              "D-01",
+              "D-02"
+            ]
+          }
+        ],
+        "raci": [
+          {
+            "requirement_id": "REQ-01",
+            "responsible": "Enablement",
+            "accountable": null,
+            "consulted": [
+              "Product",
+              "Support"
+            ],
+            "informed": []
+          },
+          {
+            "requirement_id": "REQ-02",
+            "responsible": "Finance",
+            "accountable": null,
+            "consulted": [],
+            "informed": []
+          },
+          {
+            "requirement_id": "REQ-03",
+            "responsible": "Engineering",
+            "accountable": null,
+            "consulted": [
+              "Support"
+            ],
+            "informed": []
+          },
+          {
+            "requirement_id": "REQ-04",
+            "responsible": null,
+            "accountable": null,
+            "consulted": [
+              "Engineering",
+              "Support"
+            ],
+            "informed": []
+          }
+        ],
+        "milestones": [
+          {
+            "id": "M-01",
+            "name": "Validate support enablement",
+            "exit_criteria": "Label freeze, walkthrough and fallback are recorded.",
+            "timing": null,
+            "requirement_ids": [
+              "REQ-01"
+            ],
+            "depends_on": [],
+            "decision_ids": []
+          },
+          {
+            "id": "M-02",
+            "name": "Validate pilot and reconcile invoices",
+            "exit_criteria": "Rollback and payment monitoring are testable and Finance reconciles invoices.",
+            "timing": null,
+            "requirement_ids": [
+              "REQ-02",
+              "REQ-03"
+            ],
+            "depends_on": [
+              "M-01"
+            ],
+            "decision_ids": []
+          },
+          {
+            "id": "M-03",
+            "name": "Decide expansion",
+            "exit_criteria": "Finance reconciliation, rollback policy and authorized go/no-go are recorded.",
+            "timing": null,
+            "requirement_ids": [
+              "REQ-02",
+              "REQ-03",
+              "REQ-04"
+            ],
+            "depends_on": [
+              "M-01"
+            ],
+            "decision_ids": [
+              "D-01",
+              "D-02"
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "DEP-01",
+            "prerequisite": "Product UI-label freeze",
+            "receiving_team": "Enablement",
+            "effect": "Walkthrough recording waits for stable labels.",
+            "requirement_ids": [
+              "REQ-01"
+            ],
+            "source_ids": [
+              "S02"
+            ]
+          },
+          {
+            "id": "DEP-02",
+            "prerequisite": "Finance reconciliation of pilot invoices",
+            "receiving_team": null,
+            "effect": "Expansion waits for reconciliation signoff.",
+            "requirement_ids": [
+              "REQ-02"
+            ],
+            "source_ids": [
+              "S03"
+            ]
+          }
+        ],
+        "service_levels": [],
+        "risks": []
+      },
+      "findings": [
+        {
+          "section": "milestones",
+          "severity": "major",
+          "defect": "The expansion milestone skipped Finance's reconciliation gate.",
+          "before": "Expansion follows Support readiness (M-01).",
+          "after": "Expansion follows pilot validation and invoice reconciliation (M-02)."
+        },
+        {
+          "section": "risks",
+          "severity": "blocker",
+          "defect": "The draft omitted the open rollback decision.",
+          "before": null,
+          "after": "Approve the failure trigger and release owner before expansion."
+        }
+      ],
+      "qa": {
+        "passed": 5,
+        "total": 5,
+        "status": "decisions_pending",
+        "checks": [
+          {
+            "name": "Evidence links and exact intake quotes",
+            "passed": true
+          },
+          {
+            "name": "Unique IDs and valid cross-references",
+            "passed": true
+          },
+          {
+            "name": "One RACI row per requirement",
+            "passed": true
+          },
+          {
+            "name": "Valid milestone dependencies and decision links",
+            "passed": true
+          },
+          {
+            "name": "Blocked requirements linked and stated SLAs cited",
+            "passed": true
+          }
+        ]
+      },
+      "telemetry": null
+    }
+  }
+]

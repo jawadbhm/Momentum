@@ -1,0 +1,64 @@
+name: Hidden-context benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Commit the full report, raw evidence and README table to this branch
+        type: boolean
+        default: false
+      case_delay_seconds:
+        description: Delay between paired cases for Gemini rate limits
+        type: number
+        default: 15
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.9"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --project backend --locked
+      - name: Run both arms on all 40 cases
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          CASE_DELAY_SECONDS: ${{ inputs.case_delay_seconds }}
+        run: |
+          uv run --project backend --locked python -m evals.runner \
+            --case-delay-seconds "$CASE_DELAY_SECONDS" --publish
+          cat evals/results/BENCHMARKS.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: momentum-hidden-context
+          path: |
+            README.md
+            evals/results/BENCHMARKS.md
+            evals/results/runs/golden_v1_run.json
+      - name: Commit benchmark results
+        if: inputs.publish && github.ref_type == 'branch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md evals/results/BENCHMARKS.md evals/results/golden_v1_run.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Momentum golden v1 benchmark"
+            gh auth setup-git
+            git push origin "HEAD:$GITHUB_REF"
+          fi

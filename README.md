@@ -1,62 +1,80 @@
-# Momentum — A Nervous System Buffer
+# MOMENTUM v2
 
-![Momentum Cover Image](momentum-demo/screenshots/momentum-cover.png)
+Momentum turns an ambiguous workplace request into an execution plan and a stakeholder reply. It asks up to three questions when critical facts are missing, then drafts a structured plan with confirmed constraints, ordered work, and open risks.
 
-> **Neuro-adaptive AI middleware that transforms hostile workplace communication into ADHD-friendly, structured formats using AWS serverless architecture**
+## Demo
 
-## 🧠 Vision
+The v2 workspace runs on Next.js and talks directly to a Cloud Run API over server-sent events. The public v2 URL is pending Cloud Run deployment. The workspace includes three sample requests, inline clarification fields, copyable output tabs, and an **Inspect Trace** drawer.
 
-Momentum is the world's first **neuro-adaptive interface** for the enterprise. It acts as an invisible "Cognitive Middleware" layer between noisy workplace communication and the human brain, specifically designed for the 20% of knowledge workers with ADHD, Autism, or Dyslexia.
+## Architecture
 
-## 🚀 Live Demo
+```mermaid
+flowchart TD
+    UI["Next.js workspace"] --> API["Cloud Run API"]
+    API --> Analyze["ADK AmbiguityAnalyzer"]
+    Analyze -->|Critical gaps| Clarify["Pause for up to three answers"]
+    Clarify -->|Resume saved invocation| Synthesize["ADK SpecSynthesizer"]
+    Analyze -->|Clear request| Synthesize
+    Synthesize -->|SSE and trace| UI
+```
 
-**[Try Momentum Live →](https://momentum-t55p.vercel.app/)**
+## Run locally
 
-## ⚡ Key Features
+Use Python 3.12, uv, Node.js 24 and a Google AI Studio key. Run the backend and frontend in separate terminals.
 
-- **🔍 Decoder Agent**: Parses corporate speak into structured `{Action, Context, Hard_Deadline}`
-- **🤝 Diplomat Agent**: Drafts professional responses and negotiates ambiguity autonomously
-- **🏗️ Architect Agent**: Decomposes tasks into ≤15-minute ADHD-friendly work blocks
-- **📅 Calendar Integration**: Cognitive-load-aware scheduling with automatic buffer time
-- **🛡️ Tone Filtering**: Transforms aggressive messages into calm, structured formats
+```sh
+cd backend
+cp .env.example .env
+# Set GOOGLE_API_KEY in .env.
+uv sync --locked
+uv run --locked uvicorn momentum_agent.api:app --host 0.0.0.0 --port 8080 --env-file .env
+```
 
-## 🏗️ Architecture
+```sh
+cd frontend
+cp .env.example .env.local
+npm ci
+npm run dev
+```
 
-Built entirely on **AWS Free Tier** using:
+Open [the local workspace](http://localhost:3000/workspace). From `backend/`, run `uv run --locked adk web` for the native ADK trace viewer. See the [deployment runbook](docs/deployment.md) for the public service and AWS cutover.
 
-- **Frontend**: Next.js 15 + Tailwind CSS + shadcn/ui
-- **Backend**: AWS Lambda (Python 3.12) + DynamoDB + EventBridge
-- **AI**: Amazon Bedrock (Claude 3 Haiku + Nova Micro) via Strands Agents SDK
-- **Infrastructure**: AWS CDK for Infrastructure as Code
+## Hidden-context benchmark
 
-## 🎯 Impact
+Both arms use the same Gemini model and `ActionableSpec` contract. The baseline receives the original request once. Momentum may ask up to three questions in one round. The simulator releases only relevant, verbatim facts from the case. The suite includes 40 synthetic workplace requests and 158 hidden facts.
 
-- **Context Switches**: -40% (fewer interruptions)
-- **Task Completion**: +30% (structured time blocks)
-- **Stress Levels**: -50% (tone filtering, boundaries)
-- **Calendar Utilization**: +60% (automated scheduling)
+<!-- momentum-benchmark:start -->
 
-## 💰 Cost Optimization
+| Metric | Raw Gemini | MOMENTUM |
+| --- | ---: | ---: |
+| Valid plans / attempted | Pending | Pending |
+| Constraint recovery | Pending | Pending |
+| Question precision | N/A | Pending |
+| Turn efficiency | Pending | Pending |
+| First-attempt schema compliance | Pending | Pending |
+| P50 / P95 active latency (ms) | Pending | Pending |
+| P50 / P95 synthesis first token (ms) | N/A | Pending |
+| Mean estimated USD per valid request | Pending | Pending |
 
-- **Demo**: $0/month (AWS Free Tier)
-- **Production**: ~$150/month for 1000 users
-- Zero provisioned capacity, on-demand billing only
+[Benchmark report](evals/results/BENCHMARKS.md) · [Scoring method](docs/design.md#benchmark)
 
-## 🏆 Awards
+<!-- momentum-benchmark:end -->
 
-- **AWS AIdeas 2026 Competition** Submission
-- **#neurodiversity** · **#accessibility** · **#mental-health**
+```sh
+uv sync --project backend --locked
+uv run --project backend --locked pytest -q tests/test_smoke.py
+uv run --project backend --locked python -m evals.runner --validate
+uv run --project backend --locked python -m evals.runner --case-delay-seconds 15 --publish
+```
 
-## 📖 Documentation
+The final command needs `GOOGLE_API_KEY` in the environment or authorized Vertex credentials. It regenerates this table and saves the attempt data for model-free replay. The manual GitHub workflow can commit the results where branch permissions allow it. PR checks use five offline smoke tests and never call Gemini.
 
-- [AWS Builder Center Article](AIDEAS_SUBMISSION_ARTICLE.md)
-- [Architecture Diagram](diagrams/momentum-architecture.md)
-- [Project Specifications](.kiro/specs/momentum/)
+## Tradeoffs and failure modes
 
-## 🤝 Contributing
+- **Session lifetime.** The demo keeps paused invocations in one Cloud Run instance, with a 15-minute idle limit. Instance replacement or scale-to-zero can require starting over.
+- **Structured output.** Gemini sends deltas while drafting. The client enables copying after Pydantic validates the final object. Provider timeouts and malformed output end the run with a trace.
+- **Latency.** The target is a first synthesis token within 1.5 seconds after synthesis starts. Stage 1, network delay, and cold starts add to what visitors experience. The live benchmark reports the observed percentiles.
+- **Ambiguity routing.** Momentum asks only about high-impact missing facts. A low ambiguity score can leave a material fact unresolved, and the specification marks unresolved facts as open risks.
+- **Public demo capacity.** The API bounds request length and new runs per minute. The in-memory limit is shared by all visitors to the instance.
 
-This project follows Spec-Driven Development. All feature work traces back to requirements in `.kiro/specs/momentum/requirements.md`.
-
----
-
-*Built with ❤️ for neurodivergent knowledge workers. Powered by AWS.*
+[Technical design](docs/design.md) · [Requirements](docs/requirements.md) · [Hackathon article](docs/archive/AIDEAS_SUBMISSION_ARTICLE.md)
