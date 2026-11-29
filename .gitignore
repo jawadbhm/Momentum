@@ -1,75 +1,32 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
+# Next.js and local tooling
+node_modules/
+.next/
+out/
+coverage/
+build/
+.vercel/
 *.tsbuildinfo
 next-env.d.ts
+npm-debug.log*
+.pnp*
+.yarn/
 
-# Development and demo files (not for public repo)
-momentum-demo/
-screenshots/
-scripts/
-old version/
-.agent/
-.agents/
-.kiro/
-.vscode/
-skills-lock.json
-
-# Demo and development documentation
-DEMO_*.md
-DUAL_DEMO_SYSTEM.md
-DRAFTS_SECTION_RESTORED.md
-HACKATHON_SUBMISSION_COMPLETE.md
-LIGHT_MODE_IMPLEMENTATION.md
-NARRATIVE_DEMO_MODE.md
-QUICK_SCREENSHOT_COMMANDS.md
-QUICKSTART.md
-SCREENSHOT_CAPTURE_GUIDE.md
-TASK_ORIGINAL_MESSAGE_ENHANCEMENT.md
-
-# Infra development files (keep main infra but exclude dev docs)
-infra/*_COMPLETE.md
-infra/ADHD_MODE_IMPLEMENTATION.md
-infra/SLACK_INTEGRATION.md
-infra/test_*.py
-infra/cdk.out*/
-infra/.venv/
-infra/__pycache__/
-# Local Python bytecode
+# Python and ADK
+.venv/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.adk/
+/evals/results/runs/
+
+# Local configuration
+.env*
+!.env.example
+*.pem
+.DS_Store
+.vscode/
+
+# Former vendored AWS Lambda layer
+/infra/agents_layer/
